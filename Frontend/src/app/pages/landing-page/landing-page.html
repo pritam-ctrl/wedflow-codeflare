@@ -8,86 +8,38 @@
     ></app-hero>
 
     <div id="features">
-      @defer (on viewport; when hydrateAllSections(); prefetch on idle) {
-        <app-features></app-features>
-      } @placeholder {
-        <div class="wf-defer-skeleton" aria-hidden="true">
-          <div class="wf-defer-skeleton__bar"></div>
-        </div>
-      }
+      <app-features></app-features>
     </div>
 
     <div id="dashboard-preview">
-      @defer (on viewport; when hydrateAllSections(); prefetch on idle) {
-        <app-dashboard></app-dashboard>
-      } @placeholder {
-        <div class="wf-defer-skeleton" aria-hidden="true">
-          <div class="wf-defer-skeleton__bar"></div>
-        </div>
-      }
+      <app-dashboard></app-dashboard>
     </div>
 
     <div id="pricing">
-      @defer (on viewport; when hydrateAllSections(); prefetch on idle) {
-        <app-pricing (planSelected)="onOpenEnquiry($event)"></app-pricing>
-      } @placeholder {
-        <div class="wf-defer-skeleton" aria-hidden="true">
-          <div class="wf-defer-skeleton__bar"></div>
-        </div>
-      }
+      <app-pricing (planSelected)="onOpenEnquiry($event)"></app-pricing>
     </div>
 
     <div id="testimonials">
-      @defer (on viewport; when hydrateAllSections(); prefetch on idle) {
-        <app-testimonials></app-testimonials>
-      } @placeholder {
-        <div class="wf-defer-skeleton" aria-hidden="true">
-          <div class="wf-defer-skeleton__bar"></div>
-        </div>
-      }
+      <app-testimonials></app-testimonials>
     </div>
 
     <div id="faq">
-      @defer (on viewport; when hydrateAllSections(); prefetch on idle) {
-        <app-faq></app-faq>
-      } @placeholder {
-        <div class="wf-defer-skeleton" aria-hidden="true">
-          <div class="wf-defer-skeleton__bar"></div>
-        </div>
-      }
+      <app-faq></app-faq>
     </div>
 
     <div>
-      @defer (on viewport; when hydrateAllSections(); prefetch on idle) {
-        <app-cta
-          (openEnquiryRequested)="onOpenEnquiry()"
-          (exploreWorkspaceRequested)="onWatchDemo()"
-        ></app-cta>
-      } @placeholder {
-        <div class="wf-defer-skeleton" aria-hidden="true">
-          <div class="wf-defer-skeleton__bar"></div>
-        </div>
-      }
+      <app-cta
+        (openEnquiryRequested)="onOpenEnquiry()"
+        (exploreWorkspaceRequested)="onWatchDemo()"
+      ></app-cta>
     </div>
 
     <div id="policies">
-      @defer (on viewport; when hydrateAllSections(); prefetch on idle) {
-        <app-policies></app-policies>
-      } @placeholder {
-        <div class="wf-defer-skeleton" aria-hidden="true">
-          <div class="wf-defer-skeleton__bar"></div>
-        </div>
-      }
+      <app-policies></app-policies>
     </div>
   </main>
 
-  @defer (on viewport; when hydrateAllSections(); prefetch on idle) {
-    <app-footer></app-footer>
-  } @placeholder {
-    <div class="wf-defer-skeleton" aria-hidden="true">
-      <div class="wf-defer-skeleton__bar"></div>
-    </div>
-  }
+  <app-footer></app-footer>
 
   <app-enquiry-modal
     [isOpen]="enquiryModalOpen()"

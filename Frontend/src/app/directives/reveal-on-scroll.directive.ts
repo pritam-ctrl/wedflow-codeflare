@@ -39,15 +39,15 @@ export class RevealOnScrollDirective implements OnInit, OnDestroy {
     this.observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          if (entry.isIntersecting) {
+          if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight) {
             this.renderer.addClass(element, 'wf-reveal--visible');
             this.observer?.unobserve(element);
           }
         }
       },
       {
-        threshold: 0.12,
-        rootMargin: '0px 0px -32px 0px',
+        threshold: 0.01,
+        rootMargin: '0px 0px -16px 0px',
       },
     );
 
