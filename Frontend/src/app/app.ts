@@ -1,17 +1,12 @@
-import { Component,signal } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { EnquiryModal } from './components/enquiry-modal/enquiry-modal';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet,EnquiryModal],
+  imports: [RouterOutlet],
   templateUrl: './app.html',
   styleUrl: './app.scss'
 })
 export class App {
-    enquiryModalOpen = signal(false);
-
-  openEnquiryModal(): void {
-    this.enquiryModalOpen.set(true);
-  }
+  protected readonly title = signal('wedflow-crm');
 }

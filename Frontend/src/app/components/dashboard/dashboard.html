@@ -1,0 +1,239 @@
+<section
+  class="wf-dashboard"
+  aria-labelledby="wf-dashboard-heading"
+>
+  <div class="wf-dashboard__container">
+    <header class="wf-dashboard__header" appRevealOnScroll>
+      <div class="wf-dashboard__heading-group">
+        <p class="wf-dashboard__eyebrow">LIVE WORKSPACE</p>
+        <h2 class="wf-dashboard__title" id="wf-dashboard-heading">
+          See your studio console in action.
+        </h2>
+        <p class="wf-dashboard__subtitle">
+          Switch between Crew Assignment Board, Booking Pipeline, and Storage
+          &amp; Delivery to see how multi-day weddings stay organized.
+        </p>
+      </div>
+
+      <div class="wf-dashboard__tabs" role="tablist" aria-label="Workspace preview tabs">
+        <button
+          type="button"
+          role="tab"
+          class="wf-dashboard__tab"
+          [class.wf-dashboard__tab--active]="activeTab() === 'crew'"
+          [attr.aria-selected]="activeTab() === 'crew'"
+          (click)="selectTab('crew')"
+        >
+          Crew Assignment Board
+        </button>
+        <button
+          type="button"
+          role="tab"
+          class="wf-dashboard__tab"
+          [class.wf-dashboard__tab--active]="activeTab() === 'bookings'"
+          [attr.aria-selected]="activeTab() === 'bookings'"
+          (click)="selectTab('bookings')"
+        >
+          Booking Pipeline
+        </button>
+        <button
+          type="button"
+          role="tab"
+          class="wf-dashboard__tab"
+          [class.wf-dashboard__tab--active]="activeTab() === 'storage'"
+          [attr.aria-selected]="activeTab() === 'storage'"
+          (click)="selectTab('storage')"
+        >
+          Storage &amp; Delivery
+        </button>
+      </div>
+    </header>
+
+    <div class="wf-dashboard__console" appRevealOnScroll [revealDelay]="80">
+      @if (activeTab() === 'crew') {
+        <div class="wf-dashboard__panel" role="tabpanel">
+          <div class="wf-dashboard__panel-top">
+            <div>
+              <span class="wf-dashboard__context-id">WF-2025-091 &middot; RHEA &amp; VIKRAM</span>
+              <h3 class="wf-dashboard__panel-title">
+                {{ currentStage().label }} &mdash; {{ currentStage().dateTime }}
+              </h3>
+              <p class="wf-dashboard__panel-meta">{{ currentStage().venue }}</p>
+            </div>
+
+            <div class="wf-dashboard__status-group">
+              <span class="wf-dashboard__badge wf-dashboard__badge--accent">
+                {{ currentStage().filledLabel }}
+              </span>
+              <span class="wf-dashboard__badge wf-dashboard__badge--neutral">
+                {{ currentStage().badgeText }}
+              </span>
+            </div>
+          </div>
+
+          <div class="wf-dashboard__stage-bar" aria-label="Select wedding event day">
+            @for (stage of eventStages; track stage.key) {
+              <button
+                type="button"
+                class="wf-dashboard__stage-pill"
+                [class.wf-dashboard__stage-pill--active]="activeStage() === stage.key"
+                (click)="selectStage(stage.key)"
+              >
+                {{ stage.label }}
+              </button>
+            }
+          </div>
+
+          <ul class="wf-dashboard__role-list">
+            @for (item of currentStage().roles; track item.role) {
+              <li class="wf-dashboard__role-row">
+                <div class="wf-dashboard__role-info">
+                  <span class="wf-dashboard__role-name">{{ item.role }}</span>
+                  <span class="wf-dashboard__role-assignee">
+                    @if (item.status === 'confirmed') {
+                      Assigned: {{ item.assignee }}
+                    } @else {
+                      {{ item.assignee }} &middot; {{ item.note }}
+                    }
+                  </span>
+                </div>
+
+                @if (item.status === 'confirmed') {
+                  <span class="wf-dashboard__state wf-dashboard__state--confirmed">
+                    Confirmed
+                  </span>
+                } @else {
+                  <span class="wf-dashboard__state wf-dashboard__state--action">
+                    Assign from Marketplace
+                  </span>
+                }
+              </li>
+            }
+          </ul>
+        </div>
+      }
+
+      @if (activeTab() === 'bookings') {
+        <div class="wf-dashboard__panel" role="tabpanel">
+          <div class="wf-dashboard__panel-top">
+            <div>
+              <span class="wf-dashboard__context-id">BOOKING MANAGEMENT LEDGER</span>
+              <h3 class="wf-dashboard__panel-title">Active Season Bookings</h3>
+              <p class="wf-dashboard__panel-meta">
+                Filter by workflow stage, search by ID or venue, or export Excel.
+              </p>
+            </div>
+
+            <div class="wf-dashboard__filter-group" aria-label="Filter bookings by stage">
+              <button
+                type="button"
+                class="wf-dashboard__filter-chip"
+                [class.wf-dashboard__filter-chip--active]="activeBookingFilter() === 'all'"
+                (click)="selectBookingFilter('all')"
+              >
+                All
+              </button>
+              <button
+                type="button"
+                class="wf-dashboard__filter-chip"
+                [class.wf-dashboard__filter-chip--active]="activeBookingFilter() === 'confirmed'"
+                (click)="selectBookingFilter('confirmed')"
+              >
+                Confirmed
+              </button>
+              <button
+                type="button"
+                class="wf-dashboard__filter-chip"
+                [class.wf-dashboard__filter-chip--active]="activeBookingFilter() === 'advance'"
+                (click)="selectBookingFilter('advance')"
+              >
+                Advance
+              </button>
+              <button
+                type="button"
+                class="wf-dashboard__filter-chip"
+                [class.wf-dashboard__filter-chip--active]="activeBookingFilter() === 'full'"
+                (click)="selectBookingFilter('full')"
+              >
+                Full Paid
+              </button>
+            </div>
+          </div>
+
+          <div class="wf-dashboard__bookings-list">
+            @for (booking of filteredBookings(); track booking.id) {
+              <div class="wf-dashboard__booking-row">
+                <div class="wf-dashboard__booking-main">
+                  <span class="wf-dashboard__booking-id">{{ booking.id }}</span>
+                  <strong class="wf-dashboard__booking-couple">{{ booking.couple }}</strong>
+                  <span class="wf-dashboard__booking-sub">
+                    {{ booking.eventDate }} &middot; {{ booking.venue }}
+                  </span>
+                </div>
+
+                <div class="wf-dashboard__booking-finance">
+                  <span class="wf-dashboard__booking-package">{{ booking.packageName }}</span>
+                  <span class="wf-dashboard__booking-amount">
+                    {{ booking.paid }} / {{ booking.total }}
+                  </span>
+                </div>
+
+                <div class="wf-dashboard__booking-actions">
+                  <span class="wf-dashboard__badge wf-dashboard__badge--accent">
+                    {{ booking.stageLabel }}
+                  </span>
+                  <span class="wf-dashboard__manage-tag">Manage</span>
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+      }
+
+      @if (activeTab() === 'storage') {
+        <div class="wf-dashboard__panel" role="tabpanel">
+          <div class="wf-dashboard__panel-top">
+            <div>
+              <span class="wf-dashboard__context-id">STORAGE &amp; DELIVERY ALLOCATION</span>
+              <h3 class="wf-dashboard__panel-title">3.2 TB / 5.0 TB Used Across Studio</h3>
+              <p class="wf-dashboard__panel-meta">
+                Track Raw/Edited uploads per booking and move older weddings to Deep Archive.
+              </p>
+            </div>
+
+            <span class="wf-dashboard__badge wf-dashboard__badge--accent">64% ALLOCATED</span>
+          </div>
+
+          <div class="wf-dashboard__storage-track" aria-hidden="true">
+            <span class="wf-dashboard__storage-fill" style="width: 64%"></span>
+          </div>
+
+          <ul class="wf-dashboard__role-list">
+            @for (item of storageRows; track item.bookingId) {
+              <li class="wf-dashboard__role-row">
+                <div class="wf-dashboard__role-info">
+                  <span class="wf-dashboard__role-name">
+                    {{ item.bookingId }} &middot; {{ item.couple }}
+                  </span>
+                  <span class="wf-dashboard__role-assignee">
+                    {{ item.type }} &middot; {{ item.size }}
+                  </span>
+                </div>
+
+                @if (item.state === 'Active') {
+                  <span class="wf-dashboard__state wf-dashboard__state--confirmed">
+                    Download Ready
+                  </span>
+                } @else {
+                  <span class="wf-dashboard__state wf-dashboard__state--neutral">
+                    Deep Archive &middot; Restore
+                  </span>
+                }
+              </li>
+            }
+          </ul>
+        </div>
+      }
+    </div>
+  </div>
+</section>

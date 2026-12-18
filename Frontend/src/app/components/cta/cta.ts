@@ -1,16 +1,21 @@
-import { Component } from '@angular/core';
+import { Component, output } from '@angular/core';
+import { RevealOnScrollDirective } from '../../directives/reveal-on-scroll.directive';
 
 @Component({
   selector: 'app-cta',
-  standalone: true,
-  imports: [],
+  imports: [RevealOnScrollDirective],
   templateUrl: './cta.html',
-  styleUrl: './cta.scss'
+  styleUrl: './cta.scss',
 })
 export class Cta {
-  readonly stars = Array(5).fill(0);
+  openEnquiryRequested = output<void>();
+  exploreWorkspaceRequested = output<void>();
 
-  readonly heading = 'Ready to transform your studio?';
-  readonly subtitle = 'Join hundreds of wedding studios already using WedFlow CRM to streamline their operations.';
-  readonly buttonText = 'Get Started Now';
+  onStartTrial(): void {
+    this.openEnquiryRequested.emit();
+  }
+
+  onExploreWorkspace(): void {
+    this.exploreWorkspaceRequested.emit();
+  }
 }

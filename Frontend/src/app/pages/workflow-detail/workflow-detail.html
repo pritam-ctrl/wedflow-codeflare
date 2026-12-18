@@ -1,0 +1,74 @@
+<div class="wf-detail-page">
+  <app-navbar></app-navbar>
+
+  <main class="wf-detail">
+    <div class="wf-detail__container">
+      <nav class="wf-breadcrumb" aria-label="Breadcrumb">
+        <ol class="wf-breadcrumb__list">
+          <li class="wf-breadcrumb__item">
+            <a class="wf-breadcrumb__link" routerLink="/">Home</a>
+            <span class="wf-breadcrumb__sep" aria-hidden="true">/</span>
+          </li>
+          <li class="wf-breadcrumb__item">
+            <a class="wf-breadcrumb__link" routerLink="/" fragment="features">Workflows</a>
+            <span class="wf-breadcrumb__sep" aria-hidden="true">/</span>
+          </li>
+          <li class="wf-breadcrumb__item" aria-current="page">
+            <span class="wf-breadcrumb__current">{{ workflow().title }}</span>
+          </li>
+        </ol>
+      </nav>
+
+      <a class="wf-detail__back" routerLink="/" fragment="features">
+        <span aria-hidden="true">&larr;</span>
+        Back to all studio workflows
+      </a>
+
+      <header class="wf-detail__header">
+        <p class="wf-detail__eyebrow">
+          {{ workflow().code }} &middot; {{ workflow().category }}
+        </p>
+        <h1 class="wf-detail__title">{{ workflow().title }}</h1>
+        <p class="wf-detail__overview">{{ workflow().overview }}</p>
+      </header>
+
+      <div class="wf-detail__blocks">
+        @for (block of workflow().detailBlocks; track block.heading) {
+          <article class="wf-detail__card">
+            <h2 class="wf-detail__card-title">{{ block.heading }}</h2>
+            <p class="wf-detail__card-body">{{ block.body }}</p>
+
+            <ul class="wf-detail__bullets">
+              @for (bullet of block.bullets; track bullet) {
+                <li class="wf-detail__bullet">
+                  <span class="wf-detail__dot" aria-hidden="true"></span>
+                  <span>{{ bullet }}</span>
+                </li>
+              }
+            </ul>
+          </article>
+        }
+      </div>
+
+      <section class="wf-detail__more" aria-labelledby="wf-more-heading">
+        <h2 class="wf-detail__more-title" id="wf-more-heading">
+          Explore other studio workflows
+        </h2>
+
+        <div class="wf-detail__more-grid">
+          @for (item of otherWorkflows(); track item.slug) {
+            <a class="wf-detail__more-card" [routerLink]="['/workflow', item.slug]">
+              <span class="wf-detail__more-code">
+                {{ item.code }} &middot; {{ item.category }}
+              </span>
+              <strong class="wf-detail__more-name">{{ item.title }}</strong>
+              <span class="wf-detail__more-link">Read more &rarr;</span>
+            </a>
+          }
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <app-footer></app-footer>
+</div>

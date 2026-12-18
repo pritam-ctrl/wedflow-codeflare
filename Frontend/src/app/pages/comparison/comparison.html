@@ -1,0 +1,105 @@
+<div class="wf-compare-page">
+  <app-navbar></app-navbar>
+
+  <main class="wf-compare">
+    <div class="wf-compare__container">
+      <nav class="wf-breadcrumb" aria-label="Breadcrumb">
+        <ol class="wf-breadcrumb__list">
+          <li class="wf-breadcrumb__item">
+            <a class="wf-breadcrumb__link" routerLink="/">Home</a>
+            <span class="wf-breadcrumb__sep" aria-hidden="true">/</span>
+          </li>
+          <li class="wf-breadcrumb__item">
+            <a class="wf-breadcrumb__link" routerLink="/compare/vsStudioNinja">Compare</a>
+            <span class="wf-breadcrumb__sep" aria-hidden="true">/</span>
+          </li>
+          <li class="wf-breadcrumb__item" aria-current="page">
+            <span class="wf-breadcrumb__current">{{ currentComparison().label }}</span>
+          </li>
+        </ol>
+      </nav>
+
+      <a class="wf-compare__back" routerLink="/">
+        <span aria-hidden="true">&larr;</span>
+        Back to home
+      </a>
+
+      <header class="wf-compare__header">
+        <p class="wf-compare__eyebrow">COMPARISON</p>
+        <h1 class="wf-compare__title">
+          How WedFlow CRM compares.
+        </h1>
+        <p class="wf-compare__subtitle">
+          A simple side-by-side look at WedFlow CRM against Studio Ninja,
+          Rundown.pro, and manual Excel &amp; WhatsApp workflows.
+        </p>
+
+        <div class="wf-compare__tabs" role="tablist" aria-label="Select comparison">
+          @for (item of competitors; track item.key) {
+            <button
+              type="button"
+              role="tab"
+              class="wf-compare__tab"
+              [class.wf-compare__tab--active]="activeCompetitor() === item.key"
+              [attr.aria-selected]="activeCompetitor() === item.key"
+              (click)="selectCompetitor(item.key)"
+            >
+              {{ item.label }}
+            </button>
+          }
+        </div>
+      </header>
+
+      <section class="wf-compare__intro-card" aria-live="polite">
+        <h2 class="wf-compare__intro-title">{{ currentComparison().headline }}</h2>
+        <p class="wf-compare__intro-summary">{{ currentComparison().summary }}</p>
+      </section>
+
+      <div class="wf-compare__table-wrap">
+        <table class="wf-compare__table">
+          <thead>
+            <tr>
+              <th scope="col">Feature</th>
+              <th scope="col" class="wf-compare__col-wedflow">WedFlow CRM</th>
+              <th scope="col">{{ currentComparison().competitorName }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (row of currentComparison().rows; track row.feature) {
+              <tr>
+                <td data-label="Feature" class="wf-compare__cell-cap">
+                  {{ row.feature }}
+                </td>
+                <td data-label="WedFlow CRM" class="wf-compare__cell-wedflow">
+                  {{ row.wedflow }}
+                </td>
+                <td [attr.data-label]="currentComparison().competitorName" class="wf-compare__cell-comp">
+                  {{ row.competitor }}
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+
+      <section class="wf-compare__cta">
+        <div>
+          <h2 class="wf-compare__cta-title">See WedFlow CRM in your own studio.</h2>
+          <p class="wf-compare__cta-sub">
+            Check India (INR) &amp; Global (USD) plans or explore the live preview.
+          </p>
+        </div>
+        <div class="wf-compare__cta-actions">
+          <a class="wf-compare__btn wf-compare__btn--secondary" routerLink="/" fragment="dashboard-preview">
+            Explore Preview
+          </a>
+          <a class="wf-compare__btn wf-compare__btn--primary" routerLink="/" fragment="pricing">
+            View Pricing
+          </a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <app-footer></app-footer>
+</div>

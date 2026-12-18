@@ -1,10 +1,105 @@
-<app-navbar></app-navbar>
-<app-hero (openEnquiryRequested)="openEnquiryModal()"></app-hero>
-<app-stats-section></app-stats-section>
-<app-pricing></app-pricing>
-<app-features></app-features>
-<app-cta></app-cta>
-<app-footer></app-footer>
+<div class="wf-landing" id="top">
+  <app-navbar></app-navbar>
 
-<app-enquiry-modal [(isOpen)]="enquiryModalOpen" (submitted)="onEnquirySubmitted()"></app-enquiry-modal>
-<app-toast [visible]="toastVisible()" (closed)="onToastClosed()"></app-toast>
+  <main class="wf-landing__main">
+    <app-hero
+      (openEnquiryRequested)="onOpenEnquiry()"
+      (watchDemoRequested)="onWatchDemo()"
+    ></app-hero>
+
+    <div id="features">
+      @defer (on viewport; when hydrateAllSections(); prefetch on idle) {
+        <app-features></app-features>
+      } @placeholder {
+        <div class="wf-defer-skeleton" aria-hidden="true">
+          <div class="wf-defer-skeleton__bar"></div>
+        </div>
+      }
+    </div>
+
+    <div id="dashboard-preview">
+      @defer (on viewport; when hydrateAllSections(); prefetch on idle) {
+        <app-dashboard></app-dashboard>
+      } @placeholder {
+        <div class="wf-defer-skeleton" aria-hidden="true">
+          <div class="wf-defer-skeleton__bar"></div>
+        </div>
+      }
+    </div>
+
+    <div id="pricing">
+      @defer (on viewport; when hydrateAllSections(); prefetch on idle) {
+        <app-pricing (planSelected)="onOpenEnquiry($event)"></app-pricing>
+      } @placeholder {
+        <div class="wf-defer-skeleton" aria-hidden="true">
+          <div class="wf-defer-skeleton__bar"></div>
+        </div>
+      }
+    </div>
+
+    <div id="testimonials">
+      @defer (on viewport; when hydrateAllSections(); prefetch on idle) {
+        <app-testimonials></app-testimonials>
+      } @placeholder {
+        <div class="wf-defer-skeleton" aria-hidden="true">
+          <div class="wf-defer-skeleton__bar"></div>
+        </div>
+      }
+    </div>
+
+    <div id="faq">
+      @defer (on viewport; when hydrateAllSections(); prefetch on idle) {
+        <app-faq></app-faq>
+      } @placeholder {
+        <div class="wf-defer-skeleton" aria-hidden="true">
+          <div class="wf-defer-skeleton__bar"></div>
+        </div>
+      }
+    </div>
+
+    <div>
+      @defer (on viewport; when hydrateAllSections(); prefetch on idle) {
+        <app-cta
+          (openEnquiryRequested)="onOpenEnquiry()"
+          (exploreWorkspaceRequested)="onWatchDemo()"
+        ></app-cta>
+      } @placeholder {
+        <div class="wf-defer-skeleton" aria-hidden="true">
+          <div class="wf-defer-skeleton__bar"></div>
+        </div>
+      }
+    </div>
+
+    <div id="policies">
+      @defer (on viewport; when hydrateAllSections(); prefetch on idle) {
+        <app-policies></app-policies>
+      } @placeholder {
+        <div class="wf-defer-skeleton" aria-hidden="true">
+          <div class="wf-defer-skeleton__bar"></div>
+        </div>
+      }
+    </div>
+  </main>
+
+  @defer (on viewport; when hydrateAllSections(); prefetch on idle) {
+    <app-footer></app-footer>
+  } @placeholder {
+    <div class="wf-defer-skeleton" aria-hidden="true">
+      <div class="wf-defer-skeleton__bar"></div>
+    </div>
+  }
+
+  <app-enquiry-modal
+    [isOpen]="enquiryModalOpen()"
+    [initialQuery]="enquiryQuery()"
+    [contextLabel]="enquiryContext()"
+    (closed)="onCloseEnquiry()"
+    (submitted)="onEnquirySubmitted($event)"
+  ></app-enquiry-modal>
+
+  @if (toastMessage()) {
+    <div class="wf-landing__toast" role="status" aria-live="polite">
+      {{ toastMessage() }}
+    </div>
+  }
+</div>

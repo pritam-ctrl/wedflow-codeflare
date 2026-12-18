@@ -1,5 +1,5 @@
 import { ApplicationConfig, inject, provideBrowserGlobalErrorListeners } from '@angular/core';
-import { provideRouter } from '@angular/router';
+import { provideRouter, withInMemoryScrolling, withViewTransitions } from '@angular/router';
 import {
   provideHttpClient,
   withInterceptors,
@@ -35,7 +35,15 @@ const authInterceptor = (req: HttpRequest<unknown>, next: HttpHandlerFn) => {
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
-    provideRouter(routes),
+    provideRouter(
+      routes,
+      withInMemoryScrolling({
+        scrollPositionRestoration: 'top',
+      }),
+      withViewTransitions({
+        skipInitialTransition: true,
+      })
+    ),
     provideHttpClient(withInterceptors([authInterceptor])),
   ],
 };

@@ -1,33 +1,152 @@
-<header class="navbar">
+<header class="wf-navbar">
+  <div class="wf-navbar__container">
+    <a class="wf-navbar__brand" routerLink="/" (click)="closeMobileMenu()">
+      <img
+        class="wf-navbar__logo"
+        src="/assests/images/wedflow-logo.png"
+        alt="WedFlow CRM"
+      />
+      <span class="wf-navbar__wordmark">
+        WedFlow <span class="wf-navbar__wordmark-accent">CRM</span>
+      </span>
+    </a>
 
-    <div class="brand">
+    <nav class="wf-navbar__nav" aria-label="Primary navigation">
+      <a
+        class="wf-navbar__nav-link"
+        href="#features"
+        (click)="navigateToSection('features', $event)"
+      >
+        Workflow
+      </a>
+      <a
+        class="wf-navbar__nav-link"
+        href="#dashboard-preview"
+        (click)="navigateToSection('dashboard-preview', $event)"
+      >
+        Preview
+      </a>
+      <a
+        class="wf-navbar__nav-link"
+        href="#pricing"
+        (click)="navigateToSection('pricing', $event)"
+      >
+        Pricing
+      </a>
+      <a
+        class="wf-navbar__nav-link"
+        routerLink="/compare"
+        routerLinkActive="wf-navbar__nav-link--active"
+      >
+        Compare
+      </a>
+      <a
+        class="wf-navbar__nav-link"
+        href="#faq"
+        (click)="navigateToSection('faq', $event)"
+      >
+        FAQ
+      </a>
+      <a
+        class="wf-navbar__nav-link"
+        routerLink="/blog"
+        routerLinkActive="wf-navbar__nav-link--active"
+      >
+        Blog
+      </a>
+    </nav>
 
-        <img src="assests/images/wedflow-logo.png" alt="WedFlow CRM">
-
-        <div class="wordmark">
-
-            <span>WEDFLOW</span>
-
-            <span>CRM</span>
-
-        </div>
-
+    <div class="wf-navbar__actions">
+      <button
+        type="button"
+        routerLink="/login"
+        class="wf-navbar__btn wf-navbar__btn--primary"
+      >
+        Sign Up
+      </button>
     </div>
 
-    <div class="actions">
-
-        <button routerLink="/freelancerlogin" class="wf-button secondary-btn">
-
-            Freelancer Login
-
-        </button>
-
-        <button routerLink="/login" class="wf-button primary-btn">
-
-            Sign In
-
-        </button>
-
+    <div class="wf-navbar__mobile-controls">
+      <button
+        type="button"
+        routerLink="/login"
+        class="wf-navbar__btn wf-navbar__btn--primary wf-navbar__btn--compact"
+      >
+        Sign Up
+      </button>
+      <button
+        type="button"
+        class="wf-navbar__menu-toggle"
+        [attr.aria-expanded]="isMobileMenuOpen()"
+        aria-label="Toggle navigation menu"
+        (click)="toggleMobileMenu()"
+      >
+        <span
+          class="wf-navbar__menu-icon"
+          [class.wf-navbar__menu-icon--open]="isMobileMenuOpen()"
+        ></span>
+      </button>
     </div>
+  </div>
 
+  @if (isMobileMenuOpen()) {
+    <div class="wf-navbar__mobile-drawer">
+      <nav class="wf-navbar__mobile-nav" aria-label="Mobile navigation">
+        <a
+          class="wf-navbar__mobile-link"
+          href="#features"
+          (click)="navigateToSection('features', $event)"
+        >
+          Workflow
+        </a>
+        <a
+          class="wf-navbar__mobile-link"
+          href="#dashboard-preview"
+          (click)="navigateToSection('dashboard-preview', $event)"
+        >
+          Preview
+        </a>
+        <a
+          class="wf-navbar__mobile-link"
+          href="#pricing"
+          (click)="navigateToSection('pricing', $event)"
+        >
+          Pricing
+        </a>
+        <a
+          class="wf-navbar__mobile-link"
+          routerLink="/compare"
+          routerLinkActive="wf-navbar__mobile-link--active"
+          (click)="closeMobileMenu()"
+        >
+          Compare
+        </a>
+        <a
+          class="wf-navbar__mobile-link"
+          href="#faq"
+          (click)="navigateToSection('faq', $event)"
+        >
+          FAQ
+        </a>
+        <a
+          class="wf-navbar__mobile-link"
+          routerLink="/blog"
+          routerLinkActive="wf-navbar__mobile-link--active"
+          (click)="closeMobileMenu()"
+        >
+          Blog
+        </a>
+      </nav>
+      <div class="wf-navbar__mobile-actions">
+        <button
+          type="button"
+          routerLink="/login"
+          class="wf-navbar__btn wf-navbar__btn--primary wf-navbar__btn--full"
+          (click)="closeMobileMenu()"
+        >
+          Sign Up
+        </button>
+      </div>
+    </div>
+  }
 </header>

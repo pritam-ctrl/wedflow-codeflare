@@ -1,28 +1,129 @@
-<section class="pricing">
-    <div class="pricing-glow"></div>
-    <div class="pricing-container">
-        <div class="pricing-badge">
-            <div class="icon">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                    class="lucide lucide-crown" aria-hidden="true" style="width: 11px; height: 11px;">
-                    <path
-                        d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z">
-                    </path>
-                    <path d="M5 21h14"></path>
-                </svg>
-                PRICING
-            </div>
+<section class="wf-pricing" aria-labelledby="wf-pricing-heading">
+  <div class="wf-pricing__container">
+    <header class="wf-pricing__header" appRevealOnScroll>
+      <div class="wf-pricing__heading-group">
+        <p class="wf-pricing__eyebrow">TRANSPARENT PRICING</p>
+        <h2 class="wf-pricing__title" id="wf-pricing-heading">
+          Simple plans that scale with your wedding calendar.
+        </h2>
+        <p class="wf-pricing__subtitle">
+          Start with a 14-day free trial. No credit card required, and you can
+          import your existing Excel bookings in minutes.
+        </p>
+      </div>
 
-            <h2 class="pricing-title">Simple, transparent pricing</h2>
-            <p class="pricing-subtitle">Start free, scale as you grow</p>
-
+      <div class="wf-pricing__controls">
+        <div class="wf-pricing__currency" role="group" [attr.aria-label]="regionLabel()">
+          <button
+            type="button"
+            class="wf-pricing__currency-btn"
+            [class.wf-pricing__currency-btn--active]="currency() === 'INR'"
+            (click)="setCurrency('INR')"
+          >
+            India (INR &#8377;)
+          </button>
+          <button
+            type="button"
+            class="wf-pricing__currency-btn"
+            [class.wf-pricing__currency-btn--active]="currency() === 'USD'"
+            (click)="setCurrency('USD')"
+          >
+            Global (USD $)
+          </button>
         </div>
 
-        <div class="pricing-grid">
-            @for (plan of pricingPlans; track plan.id) {
-            <app-pricing-card [plan]="plan"></app-pricing-card>
+        <div class="wf-pricing__billing">
+          <span
+            class="wf-pricing__billing-label"
+            [class.wf-pricing__billing-label--active]="!isAnnual()"
+          >
+            Monthly
+          </span>
+
+          <button
+            type="button"
+            role="switch"
+            class="wf-pricing__switch"
+            [class.wf-pricing__switch--annual]="isAnnual()"
+            [attr.aria-checked]="isAnnual()"
+            aria-label="Toggle annual billing"
+            (click)="toggleBilling()"
+          >
+            <span class="wf-pricing__switch-thumb"></span>
+          </button>
+
+          <span
+            class="wf-pricing__billing-label"
+            [class.wf-pricing__billing-label--active]="isAnnual()"
+          >
+            Annual
+          </span>
+          <span class="wf-pricing__save-pill">Save 20%</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="wf-pricing__grid">
+      @for (tier of tiers; track tier.id; let idx = $index) {
+        <article
+          class="wf-pricing__card"
+          [class.wf-pricing__card--popular]="tier.popular"
+          appRevealOnScroll
+          [revealDelay]="idx * 65"
+        >
+          <div class="wf-pricing__card-top">
+            <span class="wf-pricing__tier-tag">{{ tier.tag }}</span>
+            @if (tier.popular) {
+              <span class="wf-pricing__popular-pill">MOST POPULAR</span>
             }
-        </div>
+          </div>
+
+          <h3 class="wf-pricing__tier-name">{{ tier.name }}</h3>
+          <p class="wf-pricing__tier-summary">{{ tier.summary }}</p>
+
+          <div class="wf-pricing__price-row">
+            <span class="wf-pricing__price">{{ getDisplayPrice(tier) }}</span>
+            <span class="wf-pricing__period">/month</span>
+          </div>
+
+          <p class="wf-pricing__billing-note">
+            @if (isAnnual()) {
+              Billed annually in {{ currency() }} &middot; cancel anytime
+            } @else {
+              Billed monthly in {{ currency() }} &middot; switch anytime
+            }
+          </p>
+
+          <ul class="wf-pricing__feature-list">
+            @for (feature of tier.features; track feature) {
+              <li class="wf-pricing__feature-item">
+                <svg
+                  class="wf-pricing__check-icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+                <span>{{ feature }}</span>
+              </li>
+            }
+          </ul>
+
+          <button
+            type="button"
+            class="wf-pricing__cta"
+            [class.wf-pricing__cta--primary]="tier.popular"
+            (click)="onSelectPlan(tier)"
+          >
+            {{ tier.ctaLabel }}
+          </button>
+        </article>
+      }
     </div>
+  </div>
 </section>

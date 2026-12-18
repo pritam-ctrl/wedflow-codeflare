@@ -1,0 +1,190 @@
+.wf-blog-page {
+  min-height: 100vh;
+  background-color: var(--wf-bg-canvas);
+  color: var(--wf-text-primary);
+  display: flex;
+  flex-direction: column;
+}
+
+.wf-blog {
+  flex: 1 1 auto;
+  padding: 4.5rem 0 6rem;
+
+  &__container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  &__header {
+    padding-bottom: 2.5rem;
+    margin-bottom: 2.5rem;
+    border-bottom: 1px solid var(--wf-border-hairline);
+  }
+
+  &__eyebrow {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--wf-accent);
+    margin-bottom: 0.875rem;
+  }
+
+  &__title {
+    font-family: var(--wf-font-serif);
+    font-size: clamp(2.125rem, 4.2vw, 3.25rem);
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--wf-text-primary);
+    margin-bottom: 1rem;
+  }
+
+  &__subtitle {
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    color: var(--wf-text-secondary);
+    max-width: 640px;
+    margin-bottom: 1.75rem;
+  }
+
+  &__filters {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  &__filter-btn {
+    min-height: 44px;
+    padding: 0 1rem;
+    border-radius: var(--wf-radius-full);
+    border: 1px solid var(--wf-border-hairline);
+    background-color: var(--wf-bg-surface);
+    color: var(--wf-text-secondary);
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+
+    &--active {
+      background-color: var(--wf-accent);
+      border-color: var(--wf-accent);
+      color: var(--wf-on-accent);
+    }
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  &__card {
+    background-color: var(--wf-bg-surface);
+    border: 1px solid var(--wf-border-hairline);
+    border-radius: var(--wf-radius-lg);
+    padding: 2rem;
+    box-shadow: var(--wf-shadow-sm);
+    transition: transform 0.22s var(--wf-ease-tactile),
+      box-shadow 0.22s ease,
+      border-color 0.2s ease;
+
+    &:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--wf-shadow-md);
+      border-color: var(--wf-border-strong);
+    }
+  }
+
+  &__meta {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    font-size: 0.8125rem;
+    color: var(--wf-text-muted);
+    margin-bottom: 0.75rem;
+  }
+
+  &__category {
+    font-weight: 600;
+    color: var(--wf-accent);
+  }
+
+  &__card-title {
+    font-family: var(--wf-font-serif);
+    font-size: clamp(1.375rem, 2.4vw, 1.75rem);
+    font-weight: 500;
+    line-height: 1.22;
+    color: var(--wf-text-primary);
+    margin-bottom: 0.75rem;
+  }
+
+  &__excerpt {
+    font-size: 0.96875rem;
+    line-height: 1.65;
+    color: var(--wf-text-secondary);
+    margin-bottom: 1.25rem;
+  }
+
+  &__takeaways {
+    padding: 1.25rem;
+    margin-bottom: 1.25rem;
+    border-radius: var(--wf-radius-md);
+    background-color: var(--wf-bg-canvas);
+    border: 1px solid var(--wf-border-hairline);
+  }
+
+  &__takeaways-label {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    color: var(--wf-text-muted);
+    margin-bottom: 0.625rem;
+  }
+
+  &__takeaways-list {
+    padding-left: 1.125rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    font-size: 0.9375rem;
+    color: var(--wf-text-primary);
+  }
+
+  &__toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    min-height: 44px;
+    padding: 0 1rem;
+    border-radius: var(--wf-radius-sm);
+    border: 1px solid var(--wf-accent-border);
+    background-color: var(--wf-accent-soft);
+    color: var(--wf-accent);
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+
+    &:hover {
+      background-color: var(--wf-accent);
+      border-color: var(--wf-accent);
+      color: var(--wf-on-accent);
+    }
+  }
+}
+
+@media (max-width: 640px) {
+  .wf-blog {
+    padding: 2.5rem 0 4rem;
+
+    &__container {
+      padding: 0 1.25rem;
+    }
+
+    &__card {
+      padding: 1.375rem;
+    }
+  }
+}

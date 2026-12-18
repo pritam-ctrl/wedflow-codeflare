@@ -1,18 +1,30 @@
-import { Component, output } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { RouterLink } from '@angular/router';
+import { Component, output, signal } from '@angular/core';
+import { RouterModule } from '@angular/router';
+import { RevealOnScrollDirective } from '../../directives/reveal-on-scroll.directive';
 
 @Component({
   selector: 'app-hero',
-  standalone: true,
-  imports: [CommonModule, RouterLink],
+  imports: [RouterModule, RevealOnScrollDirective],
   templateUrl: './hero.html',
-  styleUrl: './hero.scss'
+  styleUrl: './hero.scss',
 })
 export class Hero {
-  openEnquiryRequested = output<void>();
+  /** Temporarily hidden on landing page; flip to true to restore without deleting markup. */
+  readonly showTalentLink = false;
+  heroImageFailed = signal(false);
 
-  openEnquiryModal(): void {
+  openEnquiryRequested = output<void>();
+  watchDemoRequested = output<void>();
+
+  onStartTrial(): void {
     this.openEnquiryRequested.emit();
+  }
+
+  onWatchDemo(): void {
+    this.watchDemoRequested.emit();
+  }
+
+  onHeroImageError(): void {
+    this.heroImageFailed.set(true);
   }
 }

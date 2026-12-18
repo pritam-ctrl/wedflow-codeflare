@@ -1,66 +1,89 @@
-import { Component, model, output, signal } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { FormsModule, NgForm } from '@angular/forms';
+import {
+  Component,
+  HostListener,
+  OnChanges,
+  SimpleChanges,
+  inject,
+  input,
+  output,
+  signal,
+} from '@angular/core';
+import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+
+export interface DemoEnquiryPayload {
+  readonly name: string;
+  readonly email: string;
+  readonly phone: string;
+  readonly query: string;
+}
 
 @Component({
   selector: 'app-enquiry-modal',
-  standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [ReactiveFormsModule],
   templateUrl: './enquiry-modal.html',
-  styleUrl: './enquiry-modal.scss'
+  styleUrl: './enquiry-modal.scss',
 })
-export class EnquiryModal {
-  isOpen = model(false);
-  isSubmitting = signal(false);
-  submitted = output<void>();
+export class EnquiryModal implements OnChanges {
+  private readonly fb = inject(FormBuilder);
 
-  fullName = signal('');
-  phone = signal('');
-  studioName = signal('');
-  email = signal('');
-  message = signal('');
+  isOpen = input<boolean>(false);
+  initialQuery = input<string>(
+    'Hi WedFlow team, I would like to schedule a studio demo for WedFlow CRM.',
+  );
+  contextLabel = input<string>('STUDIO DEMO REQUEST');
 
-  closeModal(): void {
-    this.isOpen.set(false);
-    document.body.style.overflow = '';
-  }
+  closed = output<void>();
+  submitted = output<DemoEnquiryPayload>();
 
-  onOverlayClick(event: MouseEvent): void {
-    if (event.target === event.currentTarget) {
-      this.closeModal();
+  submitAttempted = signal(false);
+
+  readonly form = this.fb.nonNullable.group({
+    name: ['', [Validators.required, Validators.minLength(2)]],
+    email: ['', [Validators.required, Validators.email]],
+    phone: ['', [Validators.required, Validators.minLength(7)]],
+    query: ['', [Validators.required, Validators.minLength(5)]],
+  });
+
+  ngOnChanges(changes: SimpleChanges): void {
+    if (changes['initialQuery'] || (changes['isOpen'] && this.isOpen())) {
+      this.form.patchValue({ query: this.initialQuery() });
+      this.submitAttempted.set(false);
     }
   }
 
-  onSubmit(form: NgForm): void {
-    if (form.invalid) {
+  @HostListener('document:keydown.escape')
+  onEscapeKey(): void {
+    if (this.isOpen()) {
+      this.close();
+    }
+  }
+
+  close(): void {
+    this.closed.emit();
+  }
+
+  onBackdropClick(event: MouseEvent): void {
+    if (event.target === event.currentTarget) {
+      this.close();
+    }
+  }
+
+  onSubmit(): void {
+    this.submitAttempted.set(true);
+    if (this.form.invalid) {
+      this.form.markAllAsTouched();
       return;
     }
 
-    this.isSubmitting.set(true);
-
-    console.log('Enquiry submitted:', {
-      fullName: this.fullName(),
-      phone: this.phone(),
-      studioName: this.studioName(),
-      email: this.email(),
-      message: this.message()
+    const payload = this.form.getRawValue();
+    this.submitted.emit(payload);
+    this.form.reset({
+      name: '',
+      email: '',
+      phone: '',
+      query: this.initialQuery(),
     });
-
-    // TODO: আসল API কল এখানে বসাও, সফল হলে নিচের কোড রান করবে
-    setTimeout(() => {
-      this.isSubmitting.set(false);
-      this.resetForm(form);
-      this.closeModal();
-      this.submitted.emit();
-    }, 800);
-  }
-
-  private resetForm(form: NgForm): void {
-    form.resetForm();
-    this.fullName.set('');
-    this.phone.set('');
-    this.studioName.set('');
-    this.email.set('');
-    this.message.set('');
+    this.submitAttempted.set(false);
+    this.close();
   }
 }

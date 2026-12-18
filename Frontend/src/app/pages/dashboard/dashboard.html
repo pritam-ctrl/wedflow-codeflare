@@ -1,529 +1,597 @@
-<div class="dashboard-page">
-  <div class="dashboard-header-row">
-    <div>
-      <h1 class="page-title">Dashboard</h1>
-      <p class="page-subtitle">Live studio overview. Data refreshes automatically every 60 seconds.</p>
+<div class="wf-dash">
+  <!-- Top Header + Quick Actions + Notification Bell -->
+  <header class="wf-dash__header">
+    <div class="wf-dash__title-group">
+      <h1 class="wf-dash__title">Dashboard</h1>
+      <p class="wf-dash__subtitle">Live studio overview. Data refreshes every 60 seconds.</p>
     </div>
 
-    <!-- Notification Bell Button & Dropdown -->
-    <div class="notification-wrapper">
-      <button type="button" class="notification-btn" (click)="toggleNotificationDropdown()"
-        aria-label="View attention notifications" [class.has-unread]="totalAttentionCount() > 0">
-        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
-          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-          class="lucide lucide-bell">
-          <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path>
-          <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path>
-        </svg>
+    <div class="wf-dash__toolbar">
+      <nav class="wf-dash__quick-actions" aria-label="Quick actions">
+        <a routerLink="/bookings" class="wf-dash__action-pill wf-dash__action-pill--primary">
+          New booking
+        </a>
+        <a routerLink="/crew-assignments" class="wf-dash__action-pill">Assign crew</a>
+        <a routerLink="/equipment" class="wf-dash__action-pill">Check out gear</a>
+        <a routerLink="/production" class="wf-dash__action-pill">Production pipeline</a>
+      </nav>
 
-        <span class="notification-badge" *ngIf="!isLoadingSummary() && totalAttentionCount() > 0">
-          {{ totalAttentionCount() }}
-        </span>
-      </button>
-
-      <!-- Dropdown overlay backdrop -->
-      <div class="notification-backdrop" *ngIf="showNotificationDropdown()" (click)="closeNotificationDropdown()"></div>
-
-      <!-- Dropdown Popover -->
-      <div class="notification-dropdown" *ngIf="showNotificationDropdown()">
-        <div class="dropdown-header">
-          <div class="dropdown-title-row">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
-              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-              class="dropdown-alert-icon">
-              <circle cx="12" cy="12" r="10"></circle>
-              <line x1="12" x2="12" y1="8" y2="12"></line>
-              <line x1="12" x2="12.01" y1="16" y2="16"></line>
-            </svg>
-            <span class="dropdown-title">Attention needed</span>
-          </div>
-          <button type="button" class="close-dropdown-btn" (click)="closeNotificationDropdown()" aria-label="Close">
-            &times;
-          </button>
-        </div>
-
-        <div class="dropdown-body">
-          <ng-container *ngIf="!isLoadingSummary()">
-            <div class="notification-item">
-              <div class="item-icon-wrap crew-icon">
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
-                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
-                  <circle cx="9" cy="7" r="4"></circle>
-                  <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
-                  <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-                </svg>
-              </div>
-              <div class="item-content">
-                <span class="item-text">{{ bookingsNeedingCrew() }} booking(s) need crew assignment.</span>
-                <a routerLink="/crew-assignments" (click)="closeNotificationDropdown()" class="item-link">
-                  Open crew board &rarr;
-                </a>
-              </div>
-            </div>
-
-            <div class="notification-item">
-              <div class="item-icon-wrap payment-icon">
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
-                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <rect width="20" height="14" x="2" y="5" rx="2"></rect>
-                  <line x1="2" x2="22" y1="10" y2="10"></line>
-                </svg>
-              </div>
-              <div class="item-content">
-                <span class="item-text">{{ paymentsNeedingFollowUp() }} payment item(s) need follow-up.</span>
-                <a routerLink="/bookings" (click)="closeNotificationDropdown()" class="item-link">
-                  Open bookings &rarr;
-                </a>
-              </div>
-            </div>
-
-            <div *ngIf="totalAttentionCount() === 0" class="empty-notifications">
-              Everything is up to date! No immediate attention needed.
-            </div>
-          </ng-container>
-
-          <ng-container *ngIf="isLoadingSummary()">
-            <div class="skeleton-line" style="width: 100%; height: 2rem;"></div>
-          </ng-container>
-        </div>
-
-        <div class="dropdown-footer">
-          <a routerLink="/crew-assignments" (click)="closeNotificationDropdown()">
-            <button class="btn-solid btn-xs" type="button">Open crew board</button>
-          </a>
-          <a routerLink="/bookings" (click)="closeNotificationDropdown()">
-            <button class="btn-outline btn-xs" type="button">Open bookings</button>
-          </a>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Quick Action Speed-Dial Bar -->
-  <div class="quick-actions-bar">
-    <div class="quick-actions-title">
-      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
-        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="sparkle-icon">
-        <path
-          d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z" />
-      </svg>
-      <span>Quick Shortcuts:</span>
-    </div>
-    <div class="quick-actions-list">
-      <a routerLink="/bookings" class="quick-action-chip">
-        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
-          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M5 12h14" />
-          <path d="M12 5v14" />
-        </svg>
-        New Booking
-      </a>
-      <a routerLink="/crew-assignments" class="quick-action-chip">
-        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
-          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
-          <circle cx="9" cy="7" r="4" />
-          <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
-          <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-        </svg>
-        Assign Crew
-      </a>
-      <a routerLink="/equipment" class="quick-action-chip">
-        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
-          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <rect width="20" height="14" x="2" y="5" rx="2" />
-          <line x1="2" x2="22" y1="10" y2="10" />
-        </svg>
-        Check Out Gear
-      </a>
-      <a routerLink="/production" class="quick-action-chip">
-        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
-          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z" />
-          <circle cx="12" cy="13" r="3" />
-        </svg>
-        Production Pipeline
-      </a>
-    </div>
-  </div>
-
-  <!-- Stat cards -->
-  <div class="stat-grid">
-    <a [routerLink]="card.link" class="stat-card-link" *ngFor="let card of statCards()">
-      <div class="stat-card" [class.highlighted]="card.highlighted">
-        <div class="stat-card-head">
-          <span class="stat-label">{{ card.label }}</span>
-          <div class="stat-icon-wrap">
-            <ng-container [ngSwitch]="card.icon">
-
-              <svg *ngSwitchCase="'trending-up'" xmlns="http://www.w3.org/2000/svg" width="16" height="16"
-                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                stroke-linejoin="round" class="lucide stat-icon h-4 w-4" style="color:rgb(245,196,71)"
-                aria-hidden="true">
-                <path d="M16 7h6v6"></path>
-                <path d="m22 7-8.5 8.5-5-5L2 17"></path>
-              </svg>
-
-              <svg *ngSwitchCase="'calendar'" xmlns="http://www.w3.org/2000/svg" width="16" height="16"
-                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                stroke-linejoin="round" class="lucide stat-icon h-4 w-4" style="color:rgb(128,128,128)"
-                aria-hidden="true">
-                <path d="M8 2v4"></path>
-                <path d="M16 2v4"></path>
-                <rect width="18" height="18" x="3" y="4" rx="2"></rect>
-                <path d="M3 10h18"></path>
-              </svg>
-
-              <svg *ngSwitchCase="'credit-card'" xmlns="http://www.w3.org/2000/svg" width="16" height="16"
-                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                stroke-linejoin="round" class="lucide stat-icon h-4 w-4" style="color: rgb(226,80,80);"
-                aria-hidden="true">
-                <rect width="20" height="14" x="2" y="5" rx="2"></rect>
-                <line x1="2" x2="22" y1="10" y2="10"></line>
-              </svg>
-
-              <svg *ngSwitchCase="'users'" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
-                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                class="lucide stat-icon h-4 w-4" style="color: rgb(245,177,61);" aria-hidden="true">
-                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
-                <path d="M16 3.128a4 4 0 0 1 0 7.744"></path>
-                <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
-                <circle cx="9" cy="7" r="4"></circle>
-              </svg>
-
-            </ng-container>
-          </div>
-        </div>
-        <div class="stat-value" [ngClass]="'color-' + card.valueColor">
-          <span *ngIf="!isLoadingSummary()">
-            {{ card.value }}
-            <span class="trend-indicator" *ngIf="card.trend" [class.trend-up]="card.trend === 'up'"
-              [class.trend-down]="card.trend === 'down'" [class.trend-neutral]="card.trend === 'neutral'">
-              <svg *ngIf="card.trend === 'up'" xmlns="http://www.w3.org/2000/svg" width="12" height="12"
-                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                stroke-linejoin="round">
-                <polyline points="18 15 12 9 6 15"></polyline>
-              </svg>
-              <svg *ngIf="card.trend === 'down'" xmlns="http://www.w3.org/2000/svg" width="12" height="12"
-                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                stroke-linejoin="round">
-                <polyline points="6 9 12 15 18 9"></polyline>
-              </svg>
-              <svg *ngIf="card.trend === 'neutral'" xmlns="http://www.w3.org/2000/svg" width="12" height="12"
-                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                stroke-linejoin="round">
-                <line x1="5" y1="12" x2="19" y2="12"></line>
-              </svg>
-              <span class="trend-value" *ngIf="card.trendValue && card.trend !== 'neutral'">{{ card.trendValue
-                }}%</span>
-            </span>
+      <!-- Notification Bell Button & Dropdown -->
+      <div class="wf-dash__notif-wrap">
+        <button
+          type="button"
+          class="wf-dash__notif-btn"
+          (click)="toggleNotificationDropdown()"
+          aria-label="View attention notifications"
+          [class.has-unread]="totalAttentionCount() > 0"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path>
+            <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path>
+          </svg>
+          <span class="wf-dash__notif-badge" *ngIf="!isLoadingSummary() && totalAttentionCount() > 0">
+            {{ totalAttentionCount() }}
           </span>
-          <span *ngIf="isLoadingSummary()" class="skeleton-line skeleton-line--lg"></span>
-        </div>
-        <p class="stat-subtext">
-          <span *ngIf="!isLoadingSummary()">{{ card.subtext }}</span>
-          <span *ngIf="isLoadingSummary()" class="skeleton-line skeleton-line--sm"></span>
-        </p>
-      </div>
-    </a>
-  </div>
-
-  <!-- Event Calendar + Filtered Events — SHOB EKTA card-block-er bhitore -->
-  <div class="card-block">
-
-    <div class="calendar-head">
-      <div>
-        <div class="calendar-title">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-            class="lucide lucide-calendar h-4 w-4 calendar-title-icon" aria-hidden="true">
-            <path d="M8 2v4"></path>
-            <path d="M16 2v4"></path>
-            <rect width="18" height="18" x="3" y="4" rx="2"></rect>
-            <path d="M3 10h18"></path>
-          </svg>
-          Event Calendar
-        </div>
-        <p class="calendar-subtitle">Date-wise live view of bookings, venues and crew status.</p>
-      </div>
-
-      <div class="calendar-controls">
-        <button class="icon-btn" type="button" (click)="prevMonth()">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-            class="lucide lucide-chevron-left h-4 w-4" aria-hidden="true">
-            <path d="m15 18-6-6 6-6"></path>
-          </svg>
         </button>
-        <button class="select-btn" type="button" role="combobox">
-          <span>{{ monthLabel() }}</span>
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-            class="lucide lucide-chevron-down h-4 w-4 opacity-50" aria-hidden="true">
-            <path d="m6 9 6 6 6-6"></path>
-          </svg>
-        </button>
-        <button class="select-btn" type="button" role="combobox">
-          <span>{{ yearLabel() }}</span>
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-            class="lucide lucide-chevron-down h-4 w-4 opacity-50" aria-hidden="true">
-            <path d="m6 9 6 6 6-6"></path>
-          </svg>
-        </button>
-        <button class="icon-btn" type="button" (click)="nextMonth()">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-            class="lucide lucide-chevron-right h-4 w-4" aria-hidden="true">
-            <path d="m9 18 6-6-6-6"></path>
-          </svg>
-        </button>
-        <button class="btn-outline btn-sm" type="button" (click)="goToToday()">Today</button>
-      </div>
-    </div>
 
-    <div class="calendar-filters">
-      <input class="input-field" type="text" placeholder="Search client, venue, package..." [ngModel]="searchTerm()"
-        (ngModelChange)="searchTerm.set($event)" />
-      <select class="input-field select-filter" [ngModel]="crewStateFilter()"
-        (ngModelChange)="crewStateFilter.set($event)">
-        <option value="all">All crew states</option>
-        <option value="needs-crew">Needs Crew</option>
-        <option value="assigned">Crew Assigned</option>
-      </select>
-    </div>
+        <div
+          class="wf-dash__notif-backdrop"
+          *ngIf="showNotificationDropdown()"
+          (click)="closeNotificationDropdown()"
+        ></div>
 
-    <div class="calendar-columns">
-      <!-- LEFT: Calendar + Filtered Events -->
-      <div class="calendar-days-col">
-        <div class="weekday-row">
-          <div *ngFor="let day of weekDays">{{ day }}</div>
-        </div>
-        <div class="day-grid" cdkDropListGroup>
-          <div class="day-cell" role="button" tabindex="0" *ngFor="let day of calendarDays(); trackBy: trackDay"
-            cdkDropList [cdkDropListData]="day" [cdkDropListSortingDisabled]="true" [class.faded]="isOtherMonth(day)"
-            [class.selected]="isSelected(day)" [class.is-today]="isToday(day)" (click)="selectDay(day)"
-            (keydown.enter)="selectDay(day)" (cdkDropListDropped)="onEventDrop($event, day)">
-            <div class="day-cell-top">
-              <span class="day-number">{{ day.date }}</span>
-              <span class="today-dot" *ngIf="isToday(day)"></span>
-            </div>
-            <div class="day-events" *ngIf="day.events.length > 0">
-              <div class="event-count-badge">{{ day.events.length }} event{{ day.events.length > 1 ? 's' : '' }}</div>
-              <div class="event-name-list">
-                <div class="event-name-badge" *ngFor="let ev of day.events; trackBy: trackEvent" cdkDrag
-                  [cdkDragData]="ev" [class.event-name-badge--needs-crew]="ev.needsCrew"
-                  [class.event-name-badge--assigned]="!ev.needsCrew">
-                  {{ ev.name }}
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Filtered Events Section (ekhon calendar-er niche) -->
-        <div class="filtered-events-section">
-          <div class="filtered-head">
-            <div>
-              <div class="filtered-title">Filtered Events In {{ monthLabel() }} {{ yearLabel() }}</div>
-              <div class="filtered-subtitle">{{ allMonthEvents().length }} booking(s) match current filters</div>
-            </div>
+        <div class="wf-dash__notif-dropdown" *ngIf="showNotificationDropdown()">
+          <div class="wf-dash__notif-head">
+            <span class="wf-dash__notif-title">Attention needed</span>
+            <button
+              type="button"
+              class="wf-dash__notif-close"
+              (click)="closeNotificationDropdown()"
+              aria-label="Close notifications"
+            >
+              &times;
+            </button>
           </div>
 
-          <div class="filtered-empty" *ngIf="allMonthEvents().length === 0">
-            No events match the selected filters for this month.
-          </div>
-
-          <div class="filtered-grid" *ngIf="allMonthEvents().length > 0">
-            <div class="filtered-card" *ngFor="let event of allMonthEvents()">
-              <div class="filtered-card-inner">
-                <div class="filtered-card-info">
-                  <div class="filtered-name">{{ event.name }}</div>
-                  <div class="filtered-package">{{ event.packageName || 'Standard Package' }}</div>
-                  <div class="filtered-meta" *ngIf="event.location">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none"
-                      stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                      class="location-icon">
-                      <path
-                        d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0">
-                      </path>
-                      <circle cx="12" cy="10" r="3"></circle>
-                    </svg>
-                    <span>{{ event.location }}</span>
-                  </div>
-                </div>
-
-                <div class="filtered-card-actions">
-                  <span class="status-pill danger" *ngIf="event.needsCrew">Needs Crew</span>
-                  <span class="status-pill success" *ngIf="!event.needsCrew">Crew Assigned</span>
-                  <a *ngIf="!event.needsCrew" [routerLink]="'/bookings/' + event.id">
-                    <button class="btn-outline btn-xs" type="button">View</button>
+          <div class="wf-dash__notif-body">
+            <ng-container *ngIf="!isLoadingSummary()">
+              <div class="wf-dash__notif-item">
+                <div class="wf-dash__notif-dot wf-dash__notif-dot--crew"></div>
+                <div class="wf-dash__notif-content">
+                  <p>{{ bookingsNeedingCrew() }} booking(s) need crew assignment.</p>
+                  <a routerLink="/crew-assignments" (click)="closeNotificationDropdown()">
+                    Open crew board &rarr;
                   </a>
                 </div>
               </div>
-            </div>
-          </div>
-        </div>
-      </div>
 
-      <!-- RIGHT: Selected date events (side panel) -->
-      <div class="side-panel">
-        <div class="side-panel-head">
-          <div>
-            <div class="side-panel-date">{{ selectedDate() | date: 'dd-MM-yyyy' }}</div>
-            <div class="side-panel-count">{{ selectedDateEvents().length }} booking{{ selectedDateEvents().length !== 1
-              ? 's' : '' }}</div>
-          </div>
-          <a routerLink="/crew-assignments">
-            <button class="btn-outline btn-xs" type="button">Crew Board</button>
-          </a>
-        </div>
-        <div class="side-panel-body">
-          <div class="empty-dashed" *ngIf="selectedDateEvents().length === 0">No events on this date.</div>
-
-          <a [routerLink]="'/bookings/' + event.id" class="booking-card-link"
-            *ngFor="let event of selectedDateEvents()">
-            <div class="booking-card" [class.needs-crew]="event.needsCrew">
-              <div class="booking-avatar">{{ event.name.charAt(0) }}</div>
-
-              <div class="booking-info">
-                <div class="booking-name">{{ event.name }}</div>
-                <div class="booking-meta">
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path
-                      d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0">
-                    </path>
-                    <circle cx="12" cy="10" r="3"></circle>
-                  </svg>
-                  <span>{{ event.location }}</span>
-                </div>
-                <div class="booking-meta">
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <rect x="3" y="8" width="18" height="4" rx="1"></rect>
-                    <path d="M12 8v13"></path>
-                    <path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"></path>
-                    <path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"></path>
-                  </svg>
-                  <span>{{ event.packageName }}</span>
+              <div class="wf-dash__notif-item">
+                <div class="wf-dash__notif-dot wf-dash__notif-dot--pay"></div>
+                <div class="wf-dash__notif-content">
+                  <p>{{ paymentsNeedingFollowUp() }} payment item(s) need follow-up.</p>
+                  <a routerLink="/bookings" (click)="closeNotificationDropdown()">
+                    Open bookings &rarr;
+                  </a>
                 </div>
               </div>
 
-              <div class="booking-card-actions">
-                <span class="status-pill danger" *ngIf="event.needsCrew">Needs Crew</span>
-                <span class="status-pill success" *ngIf="!event.needsCrew">Crew Assigned</span>
-                <a *ngIf="!event.needsCrew" [routerLink]="'/bookings/' + event.id">
-                  <button class="btn-outline btn-xs" type="button">View</button>
-                </a>
+              <div *ngIf="totalAttentionCount() === 0" class="wf-dash__notif-empty">
+                Everything is up to date! No immediate attention needed.
               </div>
-            </div>
-          </a>
+            </ng-container>
+          </div>
         </div>
       </div>
     </div>
-    <!-- card-block EKHANE close — Calendar + Filtered Events dutai er bhitore chilo -->
+  </header>
 
-    <!-- Upcoming Events + Action Items -->
-    <div class="bottom-grid">
-      <div class="card-block">
-        <div class="card-head">
-          <div class="card-head-title">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-              class="lucide lucide-calendar h-4 w-4 card-head-icon" aria-hidden="true">
-              <path d="M8 2v4"></path>
-              <path d="M16 2v4"></path>
-              <rect width="18" height="18" x="3" y="4" rx="2"></rect>
-              <path d="M3 10h18"></path>
-            </svg>
-            Upcoming Events
+  <!-- Row 1: 4 Stat Cards -->
+  <section class="wf-dash__stats" aria-label="Key studio metrics">
+    <a
+      [routerLink]="card.link"
+      class="wf-dash__stat-card"
+      [class.wf-dash__stat-card--highlighted]="card.highlighted"
+      *ngFor="let card of statCards()"
+    >
+      <span class="wf-dash__stat-label">{{ card.label }}</span>
+      <strong
+        class="wf-dash__stat-value"
+        [class.wf-dash__stat-value--gold]="card.tone === 'gold'"
+        [class.wf-dash__stat-value--danger]="card.tone === 'danger'"
+      >
+        {{ card.value }}
+      </strong>
+      <span class="wf-dash__stat-sub">
+        <span class="wf-dash__stat-trend" *ngIf="card.trendText">{{ card.trendText }}</span>
+        <span *ngIf="card.trendText"> &middot; </span>
+        {{ card.subtext }}
+      </span>
+    </a>
+  </section>
+
+  <!-- Row 2: Revenue Trend + Bookings by Status -->
+  <section class="wf-dash__analytics-row">
+    <!-- Left: Revenue Trend Combo Chart -->
+    <article class="wf-dash__card">
+      <div class="wf-dash__card-head">
+        <div>
+          <h2 class="wf-dash__card-title">Revenue trend</h2>
+          <p class="wf-dash__card-sub">Monthly revenue and number of bookings</p>
+        </div>
+        <div class="wf-dash__range-toggle" role="group" aria-label="Revenue trend range">
+          <button
+            type="button"
+            class="wf-dash__range-btn"
+            [class.wf-dash__range-btn--active]="trendRange() === '6M'"
+            (click)="setTrendRange('6M')"
+          >
+            6M
+          </button>
+          <button
+            type="button"
+            class="wf-dash__range-btn"
+            [class.wf-dash__range-btn--active]="trendRange() === '12M'"
+            (click)="setTrendRange('12M')"
+          >
+            12M
+          </button>
+        </div>
+      </div>
+
+      <div class="wf-dash__chart-box">
+        @if (hoveredMonthPoint(); as pt) {
+          <div class="wf-dash__chart-tooltip" role="status">
+            <strong>{{ pt.month }}</strong>
+            <span>₹{{ pt.revenue.toLocaleString('en-IN') }}</span>
+            <span>&middot; {{ pt.bookings }} bookings</span>
+          </div>
+        }
+
+        <svg viewBox="0 0 560 190" class="wf-dash__svg" role="img" aria-label="Monthly revenue and bookings chart">
+          <defs>
+            <linearGradient id="wfRevAreaGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#a17015" stop-opacity="0.28" />
+              <stop offset="100%" stop-color="#a17015" stop-opacity="0.02" />
+            </linearGradient>
+          </defs>
+
+          <!-- Horizontal gridlines -->
+          @for (tick of trendGeometry().yTicks; track tick.label) {
+            <line
+              [attr.x1]="trendGeometry().padLeft"
+              [attr.x2]="trendGeometry().rightEdge"
+              [attr.y1]="tick.y"
+              [attr.y2]="tick.y"
+              stroke="var(--wf-chart-grid, #ebe7de)"
+              stroke-width="1"
+            />
+            <text
+              [attr.x]="trendGeometry().padLeft - 8"
+              [attr.y]="tick.y + 3"
+              text-anchor="end"
+              class="wf-dash__axis-text"
+            >
+              {{ tick.label }}
+            </text>
+          }
+
+          <!-- Base line -->
+          <line
+            [attr.x1]="trendGeometry().padLeft"
+            [attr.x2]="trendGeometry().rightEdge"
+            [attr.y1]="trendGeometry().baseLine"
+            [attr.y2]="trendGeometry().baseLine"
+            stroke="var(--wf-chart-base, #e0dbd0)"
+            stroke-width="1"
+          />
+
+          <!-- Area fill -->
+          <path [attr.d]="trendGeometry().areaPath" fill="url(#wfRevAreaGrad)" />
+
+          <!-- Bookings bars -->
+          @for (pt of trendGeometry().points; track pt.month; let i = $index) {
+            <rect
+              [attr.x]="pt.x - pt.barW / 2"
+              [attr.y]="pt.yBar"
+              [attr.width]="pt.barW"
+              [attr.height]="pt.barH"
+              rx="3"
+              fill="#7c98ab"
+              [attr.opacity]="hoveredMonthIndex() === i ? 1 : 0.82"
+              class="wf-dash__chart-interactive"
+              (mouseenter)="hoveredMonthIndex.set(i)"
+              (mouseleave)="hoveredMonthIndex.set(null)"
+            />
+          }
+
+          <!-- Hover guide line -->
+          @if (hoveredMonthPoint(); as pt) {
+            <line
+              [attr.x1]="pt.x"
+              [attr.x2]="pt.x"
+              y1="14"
+              [attr.y2]="trendGeometry().baseLine"
+              stroke="var(--wf-accent, #a17015)"
+              stroke-width="1"
+              stroke-dasharray="3 3"
+              opacity="0.55"
+            />
+          }
+
+          <!-- Smooth revenue line -->
+          <path
+            [attr.d]="trendGeometry().linePath"
+            fill="none"
+            stroke="var(--wf-accent, #a17015)"
+            stroke-width="2.25"
+            stroke-linecap="round"
+          />
+
+          <!-- Data points + X labels -->
+          @for (pt of trendGeometry().points; track pt.month; let i = $index) {
+            <circle
+              [attr.cx]="pt.x"
+              [attr.cy]="pt.yRev"
+              [attr.r]="hoveredMonthIndex() === i ? 5.5 : 3.4"
+              fill="var(--wf-accent, #a17015)"
+              stroke="var(--wf-bg-surface, #ffffff)"
+              stroke-width="1.5"
+              class="wf-dash__chart-interactive"
+              (mouseenter)="hoveredMonthIndex.set(i)"
+              (mouseleave)="hoveredMonthIndex.set(null)"
+            />
+            <text
+              [attr.x]="pt.x"
+              [attr.y]="182"
+              text-anchor="middle"
+              class="wf-dash__axis-text"
+            >
+              {{ pt.month }}
+            </text>
+          }
+        </svg>
+
+        <div class="wf-dash__legend">
+          <span class="wf-dash__legend-item">
+            <span class="wf-dash__legend-dot wf-dash__legend-dot--gold"></span>
+            Revenue (₹)
+          </span>
+          <span class="wf-dash__legend-item">
+            <span class="wf-dash__legend-dot wf-dash__legend-dot--slate"></span>
+            Bookings
+          </span>
+        </div>
+      </div>
+    </article>
+
+    <!-- Right: Bookings by Status Donut -->
+    <article class="wf-dash__card">
+      <div class="wf-dash__card-head">
+        <div>
+          <h2 class="wf-dash__card-title">Bookings by status</h2>
+          <p class="wf-dash__card-sub">All bookings this year</p>
+        </div>
+      </div>
+
+      <div class="wf-dash__donut-wrap">
+        <div class="wf-dash__donut-stage">
+          <svg viewBox="0 0 140 140" class="wf-dash__donut-svg" role="img" aria-label="Bookings by status donut chart">
+            <g transform="rotate(-90 70 70)">
+              @for (slice of donutSlices(); track slice.label; let i = $index) {
+                <circle
+                  cx="70"
+                  cy="70"
+                  r="52"
+                  fill="none"
+                  [attr.stroke]="slice.color"
+                  [attr.stroke-width]="hoveredSliceIndex() === i ? 22 : 18"
+                  [attr.stroke-dasharray]="slice.dashArray"
+                  [attr.stroke-dashoffset]="slice.dashOffset"
+                  class="wf-dash__chart-interactive"
+                  (mouseenter)="hoveredSliceIndex.set(i)"
+                  (mouseleave)="hoveredSliceIndex.set(null)"
+                />
+              }
+            </g>
+          </svg>
+          <div class="wf-dash__donut-center">
+            @if (hoveredSliceInfo(); as info) {
+              <strong>{{ info.count }}</strong>
+              <span>{{ info.label }} ({{ info.pct }}%)</span>
+            } @else {
+              <strong>{{ totalStatusCount() }}</strong>
+              <span>Total</span>
+            }
           </div>
         </div>
-        <div class="card-body">
-          <div class="empty-center" *ngIf="upcomingEventsList().length === 0">No upcoming events.</div>
-          <div class="action-item" *ngFor="let item of upcomingEventsList()">
-            <div class="action-icon-wrap">
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                class="lucide lucide-calendar action-icon" aria-hidden="true">
-                <rect width="18" height="18" x="3" y="4" rx="2"></rect>
-                <line x1="16" x2="16" y1="2" y2="6"></line>
-                <line x1="8" x2="8" y1="2" y2="6"></line>
-                <line x1="3" x2="21" y1="10" y2="10"></line>
-              </svg>
-            </div>
-            <div class="action-info">
-              <div class="action-title">{{ item.client_name || item.event_name }}</div>
-              <div class="action-detail">{{ item.event_date | date:'dd-MM-yyyy' }} · {{ item.venue || 'N/A' }}</div>
-            </div>
-            <a [routerLink]="'/bookings/' + item.booking_id">
-              <button class="btn-link" type="button">View</button>
+
+        <div class="wf-dash__legend wf-dash__legend--wrap">
+          @for (item of statusCounts(); track item.label; let i = $index) {
+            <span
+              class="wf-dash__legend-item wf-dash__chart-interactive"
+              (mouseenter)="hoveredSliceIndex.set(i)"
+              (mouseleave)="hoveredSliceIndex.set(null)"
+            >
+              <span class="wf-dash__legend-dot" [style.background-color]="item.color"></span>
+              {{ item.label }} ({{ item.count }})
+            </span>
+          }
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- Row 3: Event Calendar + Selected Date & Crew Utilisation -->
+  <section class="wf-dash__two-col">
+    <!-- Left: Event Calendar -->
+    <article class="wf-dash__card" cdkDropListGroup>
+      <div class="wf-dash__card-head">
+        <div>
+          <h2 class="wf-dash__card-title">Event calendar</h2>
+          <p class="wf-dash__card-sub">Select a day to see its events.</p>
+        </div>
+      </div>
+
+      <div class="wf-dash__cal-bar">
+        <div class="wf-dash__cal-nav">
+          <button type="button" class="wf-dash__cal-arrow" (click)="prevMonth()" aria-label="Previous month">
+            &lsaquo;
+          </button>
+          <span class="wf-dash__cal-month">{{ monthLabel() }} {{ yearLabel() }}</span>
+          <button type="button" class="wf-dash__cal-arrow" (click)="nextMonth()" aria-label="Next month">
+            &rsaquo;
+          </button>
+        </div>
+        <button type="button" class="wf-dash__today-btn" (click)="goToToday()">Today</button>
+      </div>
+
+      <div class="wf-dash__cal-weekdays">
+        @for (wd of weekDays; track wd) {
+          <span>{{ wd }}</span>
+        }
+      </div>
+
+      <div class="wf-dash__cal-grid">
+        @for (day of calendarDays(); track trackDay($index, day)) {
+          <div
+            class="wf-dash__cal-cell"
+            [class.wf-dash__cal-cell--other]="isOtherMonth(day)"
+            [class.wf-dash__cal-cell--selected]="isSelected(day)"
+            [class.wf-dash__cal-cell--today]="isToday(day)"
+            cdkDropList
+            [cdkDropListData]="day"
+            (cdkDropListDropped)="onEventDrop($event, day)"
+            (click)="selectDay(day)"
+          >
+            <span class="wf-dash__cal-num">{{ day.date }}</span>
+
+            @if (day.events.length > 0) {
+              <div class="wf-dash__cal-dots" aria-hidden="true">
+                @if (hasAssignedEvent(day)) {
+                  <span class="wf-dash__cal-dot wf-dash__cal-dot--event"></span>
+                }
+                @if (hasCrewNeeded(day)) {
+                  <span class="wf-dash__cal-dot wf-dash__cal-dot--crew"></span>
+                }
+              </div>
+
+              <div class="wf-dash__cal-drag-chip" *ngFor="let ev of day.events; trackBy: trackEvent" cdkDrag [cdkDragData]="ev">
+              </div>
+            }
+          </div>
+        }
+      </div>
+
+      <div class="wf-dash__legend wf-dash__legend--left">
+        <span class="wf-dash__legend-item">
+          <span class="wf-dash__legend-dot wf-dash__legend-dot--gold"></span>
+          Event
+        </span>
+        <span class="wf-dash__legend-item">
+          <span class="wf-dash__legend-dot wf-dash__legend-dot--blue"></span>
+          Crew needed
+        </span>
+      </div>
+    </article>
+
+    <!-- Right: Selected Date + Crew Utilisation -->
+    <article class="wf-dash__card wf-dash__day-panel">
+      <div class="wf-dash__day-header">
+        <h2 class="wf-dash__card-title">{{ selectedDateFormatted() }}</h2>
+        <p class="wf-dash__card-sub">{{ selectedDateEvents().length }} bookings</p>
+      </div>
+
+      @if (selectedDateEvents().length === 0) {
+        <div class="wf-dash__empty-day">
+          No events on this date. Add a booking to get started.
+        </div>
+      } @else {
+        <div class="wf-dash__day-events">
+          @for (ev of selectedDateEvents(); track ev.eventId) {
+            <a [routerLink]="['/bookings', ev.id]" class="wf-dash__day-event-row">
+              <div>
+                <strong>{{ ev.name }}</strong>
+                <span>{{ ev.packageName }} &middot; {{ ev.location || 'Venue TBD' }}</span>
+              </div>
+              <span
+                class="wf-dash__pill-tag"
+                [class.wf-dash__pill-tag--warn]="ev.needsCrew"
+              >
+                {{ ev.needsCrew ? 'Crew needed' : 'Assigned' }}
+              </span>
             </a>
-          </div>
+          }
+        </div>
+      }
+
+      <div class="wf-dash__util-section">
+        <h3 class="wf-dash__util-title">Crew utilisation</h3>
+        <p class="wf-dash__card-sub">Share of working days booked</p>
+
+        <div class="wf-dash__util-list">
+          @for (row of crewUtilisation(); track row.label) {
+            <div class="wf-dash__util-row">
+              <span class="wf-dash__util-label">{{ row.label }}</span>
+              <div class="wf-dash__util-track">
+                <div class="wf-dash__util-fill" [style.width.%]="row.pct"></div>
+              </div>
+            </div>
+          }
+        </div>
+
+        <div class="wf-dash__util-scale">
+          <span>0%</span>
+          <span>20%</span>
+          <span>40%</span>
+          <span>60%</span>
+          <span>80%</span>
+          <span>100%</span>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- Row 4: Revenue by Client + Collected vs Pending -->
+  <section class="wf-dash__two-col">
+    <!-- Left: Revenue by Client -->
+    <article class="wf-dash__card">
+      <div class="wf-dash__card-head">
+        <div>
+          <h2 class="wf-dash__card-title">Revenue by client</h2>
+          <p class="wf-dash__card-sub">Top clients this year</p>
         </div>
       </div>
 
-      <div class="card-block">
-        <div class="card-head">
-          <div class="card-head-title">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-              class="lucide lucide-circle-alert h-4 w-4 card-head-icon" aria-hidden="true">
-              <circle cx="12" cy="12" r="10"></circle>
-              <line x1="12" x2="12" y1="8" y2="12"></line>
-              <line x1="12" x2="12.01" y1="16" y2="16"></line>
-            </svg>
-            Action Items
-          </div>
-        </div>
-        <div class="card-body">
-          <div class="empty-center" *ngIf="actionItems().length === 0">No action items pending.</div>
-          <div class="action-item" *ngFor="let item of actionItems()" [class.expanded]="item.expanded">
-            <div class="action-icon-wrap" [class.danger]="item.urgent">
-              <svg *ngIf="item.type === 'payment'" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
-                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                stroke-linejoin="round" class="lucide lucide-credit-card action-icon" aria-hidden="true">
-                <rect width="20" height="14" x="2" y="5" rx="2"></rect>
-                <line x1="2" x2="22" y1="10" y2="10"></line>
-              </svg>
-              <svg *ngIf="item.type === 'crew'" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
-                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                stroke-linejoin="round" class="lucide lucide-camera action-icon" aria-hidden="true">
-                <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z">
-                </path>
-                <circle cx="12" cy="13" r="3"></circle>
-              </svg>
-            </div>
-            <div class="action-info">
-              <div class="action-title">{{ item.title }}</div>
-              <div class="action-detail">{{ item.detail }}</div>
-              <div class="action-extra-details" *ngIf="item.expanded">
-                <div class="detail-row">
-                  <span class="detail-label">Priority:</span>
-                  <span class="detail-value" [class.urgent]="item.urgent">{{ item.urgent ? 'High' : 'Normal' }}</span>
-                </div>
-                <div class="detail-row">
-                  <span class="detail-label">Type:</span>
-                  <span class="detail-value">{{ item.type === 'crew' ? 'Crew Assignment' : 'Payment Follow-up' }}</span>
-                </div>
-              </div>
-            </div>
-            <div class="action-actions">
-              <button class="expand-btn" type="button" (click)="toggleActionItem(item)">
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
-                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                  [class.rotated]="item.expanded">
-                  <polyline points="6 9 12 15 18 9"></polyline>
-                </svg>
-              </button>
-              <a [routerLink]="item.link">
-                <button class="btn-link" type="button">Fix</button>
-              </a>
+      <div class="wf-dash__hbar-list">
+        @for (client of clientRevenueBars(); track client.name) {
+          <div class="wf-dash__hbar-row">
+            <span class="wf-dash__hbar-label">{{ client.name }}</span>
+            <div class="wf-dash__hbar-track">
+              <div
+                class="wf-dash__hbar-fill"
+                [style.width.%]="client.widthPct"
+                [title]="'₹' + client.amount.toLocaleString('en-IN')"
+              ></div>
             </div>
           </div>
+        }
+      </div>
+
+      <div class="wf-dash__hbar-scale">
+        <span>₹0k</span>
+        <span>₹10k</span>
+        <span>₹20k</span>
+        <span>₹30k</span>
+        <span>₹35k</span>
+      </div>
+    </article>
+
+    <!-- Right: Collected vs Pending -->
+    <article class="wf-dash__card">
+      <div class="wf-dash__card-head">
+        <div>
+          <h2 class="wf-dash__card-title">Collected vs pending</h2>
+          <p class="wf-dash__card-sub">Payments by month</p>
         </div>
       </div>
-    </div>
-  </div>
+
+      <div class="wf-dash__stacked-wrap">
+        <div class="wf-dash__stacked-bars">
+          @for (pt of visibleMonthlySeries(); track pt.month) {
+            <div class="wf-dash__stacked-col">
+              <div class="wf-dash__stacked-track">
+                <div
+                  class="wf-dash__stacked-pending"
+                  [style.height.%]="(pt.pending / 80000) * 100"
+                  [title]="'Pending: ₹' + pt.pending.toLocaleString('en-IN')"
+                ></div>
+                <div
+                  class="wf-dash__stacked-collected"
+                  [style.height.%]="(pt.collected / 80000) * 100"
+                  [title]="'Collected: ₹' + pt.collected.toLocaleString('en-IN')"
+                ></div>
+              </div>
+              <span class="wf-dash__stacked-label">{{ pt.month }}</span>
+            </div>
+          }
+        </div>
+
+        <div class="wf-dash__legend">
+          <span class="wf-dash__legend-item">
+            <span class="wf-dash__legend-dot wf-dash__legend-dot--gold"></span>
+            Collected
+          </span>
+          <span class="wf-dash__legend-item">
+            <span class="wf-dash__legend-dot wf-dash__legend-dot--slate"></span>
+            Pending
+          </span>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- Row 5: Upcoming Events + Action Items -->
+  <section class="wf-dash__two-col">
+    <!-- Left: Upcoming Events -->
+    <article class="wf-dash__card">
+      <div class="wf-dash__card-head">
+        <div>
+          <h2 class="wf-dash__card-title">Upcoming events</h2>
+          <p class="wf-dash__card-sub">Next 30 days</p>
+        </div>
+      </div>
+
+      @if (upcomingEventsList().length === 0) {
+        <div class="wf-dash__empty-day">No upcoming events in the next 30 days.</div>
+      } @else {
+        <div class="wf-dash__list">
+          @for (ev of upcomingEventsList().slice(0, 4); track ev.booking_id || $index) {
+            <div class="wf-dash__list-row">
+              <div class="wf-dash__list-info">
+                <strong>{{ ev.client_name || ev.event_name }}</strong>
+                <span>{{ ev.event_date | date: 'dd MMM yyyy' }} &middot; {{ ev.venue || ev.event_name || 'N/A' }}</span>
+              </div>
+              <a [routerLink]="['/bookings', ev.booking_id]" class="wf-dash__row-btn">View</a>
+            </div>
+          }
+        </div>
+      }
+    </article>
+
+    <!-- Right: Action Items -->
+    <article class="wf-dash__card">
+      <div class="wf-dash__card-head">
+        <div>
+          <h2 class="wf-dash__card-title">Action items</h2>
+          <p class="wf-dash__card-sub">Needs your attention</p>
+        </div>
+      </div>
+
+      @if (actionItems().length === 0) {
+        <div class="wf-dash__empty-day">All caught up! No pending action items.</div>
+      } @else {
+        <div class="wf-dash__list">
+          @for (item of actionItems().slice(0, 4); track item.title) {
+            <div class="wf-dash__list-row">
+              <div class="wf-dash__list-info">
+                <strong>{{ item.title }}</strong>
+                <span>{{ item.detail }}</span>
+              </div>
+              <a [routerLink]="item.link" class="wf-dash__row-btn wf-dash__row-btn--fix">Fix</a>
+            </div>
+          }
+        </div>
+      }
+    </article>
+  </section>
+</div>

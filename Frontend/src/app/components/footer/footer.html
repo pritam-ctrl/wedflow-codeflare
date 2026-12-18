@@ -1,35 +1,61 @@
-<footer class="footer">
-  <div class="footer-brand">
-    <img
-      alt="WedFlow CRM"
-      src="/assests/images/wedflow-logo.png"
-      class="footer-logo"
-    />
-    <div>
-      <div class="footer-name">WEDFLOW CRM</div>
-      <div class="footer-powered">
-        <span class="power">Powered by </span>
-        <span class="footer-powered-brand">MAHAKARSHAN</span>
-        <span class="footer-powered-tech">TECHNOLOGIES</span>
+<footer class="wf-footer">
+  <div class="wf-footer__container">
+    <div class="wf-footer__grid">
+      <div class="wf-footer__brand-col">
+        <a class="wf-footer__brand" routerLink="/">
+          <img
+            class="wf-footer__logo"
+            src="/assests/images/wedflow-logo.png"
+            alt="WedFlow CRM"
+          />
+          <span class="wf-footer__wordmark">WedFlow CRM</span>
+        </a>
+
+        <p class="wf-footer__tagline">
+          All-in-one workflow and studio ledger built for wedding photography
+          and cinematography teams.
+        </p>
+        <p class="wf-footer__powered">
+          Powered by <strong>MAHAKARSHAN TECHNOLOGIES</strong>
+        </p>
+      </div>
+
+      <div class="wf-footer__col">
+        <h3 class="wf-footer__col-title">PRODUCT</h3>
+        <ul class="wf-footer__list">
+          <li><a class="wf-footer__link" routerLink="/" fragment="features">Workflow</a></li>
+          <li><a class="wf-footer__link" routerLink="/" fragment="dashboard-preview">Preview</a></li>
+          <li><a class="wf-footer__link" routerLink="/" fragment="pricing">Pricing</a></li>
+          <li><a class="wf-footer__link" routerLink="/compare">Compare</a></li>
+          <li><a class="wf-footer__link" routerLink="/" fragment="faq">FAQ</a></li>
+          <li><a class="wf-footer__link" routerLink="/blog">Blog</a></li>
+        </ul>
+      </div>
+
+      <div class="wf-footer__col">
+        <h3 class="wf-footer__col-title">ACCESS</h3>
+        <ul class="wf-footer__list">
+          <li><a class="wf-footer__link" routerLink="/login">Studio Sign In</a></li>
+          <li><a class="wf-footer__link" href="/llms.txt" target="_blank" rel="noopener">llms.txt</a></li>
+        </ul>
+      </div>
+
+      <div class="wf-footer__col">
+        <h3 class="wf-footer__col-title">CONTACT &amp; LEGAL</h3>
+        <ul class="wf-footer__list">
+          <li><a class="wf-footer__link" href="mailto:hello@wedflowcrm.com">hello@wedflowcrm.com</a></li>
+          <li><a class="wf-footer__link" routerLink="/terms-of-service">Terms of Service</a></li>
+          <li><a class="wf-footer__link" routerLink="/privacy-policy">Privacy Policy</a></li>
+          <li><a class="wf-footer__link" routerLink="/refund-cancellation-policy">Refund &amp; Cancellation</a></li>
+        </ul>
       </div>
     </div>
-  </div>
 
-  <div class="footer-contact">
-    <div class="footer-contact-title">Contact</div>
-    @for (link of contactLinks; track link.label) {
-      <a
-        [href]="link.href"
-        [class]="'footer-link footer-link-' + link.type"
-      >
-        {{ link.label }}
-      </a>
-    }
-  </div>
-
-  <div class="footer-rights">
-    <div class="footer-rights-brand">WedFlow CRM</div>
-    <div>Copyright {{ currentYear }} MAHAKARSHAN TECHNOLOGIES.</div>
-    <div>All rights reserved.</div>
+    <div class="wf-footer__bottom">
+      <p class="wf-footer__copyright">
+        &copy; {{ currentYear }} MAHAKARSHAN TECHNOLOGIES. All rights reserved.
+      </p>
+      <p class="wf-footer__brand-note">WedFlow CRM</p>
+    </div>
   </div>
 </footer>

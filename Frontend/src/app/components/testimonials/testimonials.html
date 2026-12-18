@@ -1,0 +1,44 @@
+<section
+  class="wf-testimonials"
+  aria-labelledby="wf-testimonials-heading"
+>
+  <div class="wf-testimonials__container">
+    <header class="wf-testimonials__header" appRevealOnScroll>
+      <p class="wf-testimonials__eyebrow">STUDIO STORIES</p>
+      <h2 class="wf-testimonials__title" id="wf-testimonials-heading">
+        Trusted by editorial wedding studios.
+      </h2>
+      <p class="wf-testimonials__subtitle">
+        How photography and cinematography teams keep bookings, freelance crews,
+        and post-production calmly in sync.
+      </p>
+    </header>
+
+    <div class="wf-testimonials__grid">
+      @for (item of testimonials; track item.id; let idx = $index) {
+        <article
+          class="wf-testimonials__card"
+          appRevealOnScroll
+          [revealDelay]="idx * 70"
+        >
+          <span class="wf-testimonials__quote-mark" aria-hidden="true">&ldquo;</span>
+          <blockquote class="wf-testimonials__quote">
+            {{ item.quote }}
+          </blockquote>
+
+          <footer class="wf-testimonials__author">
+            <span class="wf-testimonials__avatar" aria-hidden="true">
+              {{ item.initials }}
+            </span>
+            <div class="wf-testimonials__author-meta">
+              <strong class="wf-testimonials__name">{{ item.author }}</strong>
+              <span class="wf-testimonials__role">
+                {{ item.role }}, {{ item.studio }}
+              </span>
+            </div>
+          </footer>
+        </article>
+      }
+    </div>
+  </div>
+</section>

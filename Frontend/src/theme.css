@@ -1,0 +1,76 @@
+/* ==========================================================================
+   WedFlow CRM — Global Theme Color Tokens
+   Change any value here to update the entire application theme at once.
+   ========================================================================== */
+
+:root {
+  /* Surfaces */
+  --wf-bg-canvas: #faf8f5;
+  --wf-bg-surface: #ffffff;
+  --wf-bg-subtle: #f3f0ea;
+  --wf-navbar-bg: rgba(250, 248, 245, 0.92);
+  --wf-hero-veil: linear-gradient(
+      180deg,
+      rgba(250, 248, 245, 0.18) 0%,
+      rgba(250, 248, 245, 0.28) 72%,
+      rgba(250, 248, 245, 0.94) 100%
+    ),
+    radial-gradient(
+      ellipse 64% 62% at 50% 48%,
+      rgba(250, 248, 245, 0.82) 0%,
+      rgba(250, 248, 245, 0.56) 62%,
+      rgba(250, 248, 245, 0.14) 100%
+    );
+
+  /* Typography */
+  --wf-text-primary: #1c1917;
+  --wf-text-secondary: #57534e;
+  --wf-text-muted: #78716c;
+
+  /* Hairline Borders */
+  --wf-border-hairline: #e6e2da;
+  --wf-border-strong: #d6d0c4;
+
+  /* ========================================================================
+     Primary Accent Presets (uncomment ONLY ONE block to switch theme)
+     ======================================================================== */
+
+  /* Preset A: Deep Slate-Blue (previous accent)
+  --wf-accent: rgb(40, 86, 116);
+  --wf-accent-hover: rgb(30, 68, 92);
+  --wf-accent-soft: rgba(40, 86, 116, 0.08);
+  --wf-accent-border: rgba(40, 86, 116, 0.24);
+  --wf-on-accent: #ffffff;
+  */
+
+  /* Preset B: Burnished Editorial Gold (active) */
+  --wf-accent: rgb(161, 112, 21);
+  --wf-accent-hover: rgb(134, 92, 16);
+  --wf-accent-soft: rgba(180, 130, 32, 0.11);
+  --wf-accent-border: rgba(161, 112, 21, 0.3);
+  --wf-on-accent: #ffffff;
+
+  /* Semantic Status Tints */
+  --wf-status-success-bg: #ecfdf5;
+  --wf-status-success-text: #065f46;
+  --wf-status-warning-bg: #fffbeb;
+  --wf-status-warning-text: #92400e;
+  --wf-status-danger-bg: #fef2f2;
+  --wf-status-danger-text: #991b1b;
+
+  /* Shadows & Motion */
+  --wf-shadow-sm: 0 1px 2px rgba(28, 25, 23, 0.04);
+  --wf-shadow-md: 0 10px 28px -8px rgba(28, 25, 23, 0.07),
+    0 2px 6px -2px rgba(28, 25, 23, 0.03);
+  --wf-shadow-hover: 0 18px 38px -12px rgba(28, 25, 23, 0.13),
+    0 4px 12px -2px rgba(28, 25, 23, 0.05);
+  --wf-ease-tactile: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Typography & Radii */
+  --wf-font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --wf-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --wf-radius-sm: 0.5rem;
+  --wf-radius-md: 0.75rem;
+  --wf-radius-lg: 1rem;
+  --wf-radius-full: 9999px;
+}

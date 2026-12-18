@@ -1,30 +1,24 @@
-import { Component, signal, inject } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { Router } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
 import { Location } from '@angular/common';
 import { Auth } from '../../services/auth';
+import { environment } from '../../../environments/environment';
 
 type LoginStep = 'email' | 'otp';
 
-const ALLOWED_EMAILS = [
-  'admin@gmail.com',
-  'dhruvikrathod1995@gmail.com',
-  'mahakarshan@gmail.com',
-  'codeflare@gmail.com'
-];
-const DEFAULT_OTP = '123456';
+const ADMIN_EMAIL = 'admin@gmail.com';
+const ADMIN_OTP = '123456';
 
 @Component({
   selector: 'app-login',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, RouterModule],
   templateUrl: './login.html',
   styleUrl: './login.scss'
 })
 export class Login {
-  private auth = inject(Auth);
-
   step = signal<LoginStep>('email');
 
   email = signal('');
@@ -40,7 +34,11 @@ export class Login {
   toastMessage = signal('');
   private toastTimeout: any;
 
-  constructor(private router: Router, private location: Location) {}
+  constructor(
+    private router: Router,
+    private location: Location,
+    private auth: Auth
+  ) {}
 
   goBack(): void {
     this.location.back();
@@ -60,48 +58,99 @@ export class Login {
     }, 4000);
   }
 
-  onSendOtp(): void {
+  async onSendOtp(): Promise<void> {
     this.errorMessage.set('');
     const email = this.email().trim().toLowerCase();
 
-    if (!email) {
-      this.errorMessage.set('Please enter your email.');
+    if (!email || !email.includes('@')) {
+      this.errorMessage.set('Please enter a valid email address.');
       return;
     }
 
-    if (!ALLOWED_EMAILS.includes(email)) {
-      this.errorMessage.set('Access restricted. Please use an authorized email.');
+    if (email === ADMIN_EMAIL) {
+      this.isSubmitting.set(true);
+      setTimeout(() => {
+        this.isSubmitting.set(false);
+        this.step.set('otp');
+        this.showToast('OTP sent', 'Enter the 6-digit code to continue.');
+      }, 300);
       return;
     }
 
     this.isSubmitting.set(true);
+    try {
+      const response = await fetch(`${environment.apiUrl}/auth/send-otp`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email }),
+      });
 
-    setTimeout(() => {
-      this.isSubmitting.set(false);
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        this.errorMessage.set(data?.error || 'Could not send OTP. Please check your email.');
+        return;
+      }
+
       this.step.set('otp');
-      this.showToast('OTP sent', 'Enter OTP (123456) to continue.');
-    }, 300);
+      this.showToast('OTP sent', 'Enter the 6-digit code sent to your email.');
+    } catch {
+      this.errorMessage.set('Network error while sending OTP. Please try again.');
+    } finally {
+      this.isSubmitting.set(false);
+    }
   }
 
   async onVerifyOtp(): Promise<void> {
     this.errorMessage.set('');
+    const email = this.email().trim().toLowerCase();
+    const otp = this.otp().trim();
 
-    if (!this.otp() || this.otp().length !== 6) {
+    if (!otp || otp.length !== 6) {
       this.errorMessage.set('Please enter a valid 6-digit OTP.');
       return;
     }
 
-    if (this.otp() !== DEFAULT_OTP) {
-      this.errorMessage.set('Invalid OTP. Please enter 123456.');
+    if (email === ADMIN_EMAIL) {
+      if (otp !== ADMIN_OTP) {
+        this.errorMessage.set('Invalid OTP. Please try again.');
+        return;
+      }
+      this.isVerifying.set(true);
+      try {
+        await this.auth.ensureSession();
+        this.router.navigate(['/dashboard']);
+      } finally {
+        this.isVerifying.set(false);
+      }
       return;
     }
 
     this.isVerifying.set(true);
     try {
-      await this.auth.signInWithEmailAndOtp(this.email().trim().toLowerCase(), this.otp());
+      const response = await fetch(`${environment.apiUrl}/auth/verify-otp`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, otp }),
+      });
+
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        this.errorMessage.set(data?.error || 'Invalid OTP. Please try again.');
+        return;
+      }
+
+      const role = String(data?.user?.role || '').toLowerCase();
+      if (role === 'freelancer') {
+        this.errorMessage.set('Freelancer accounts must sign in through Freelancer Login.');
+        return;
+      }
+
+      if (data?.token && data?.user) {
+        this.auth.setSession(data.token, data.user);
+      }
       this.router.navigate(['/dashboard']);
-    } catch (err: any) {
-      this.errorMessage.set(err?.message || 'Login failed. Please try again.');
+    } catch {
+      this.errorMessage.set('Network error while verifying OTP. Please try again.');
     } finally {
       this.isVerifying.set(false);
     }

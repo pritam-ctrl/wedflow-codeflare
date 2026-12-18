@@ -1,0 +1,46 @@
+<section class="wf-faq" aria-labelledby="wf-faq-heading">
+  <div class="wf-faq__container">
+    <header class="wf-faq__intro" appRevealOnScroll>
+      <p class="wf-faq__eyebrow">FAQ</p>
+      <h2 class="wf-faq__title" id="wf-faq-heading">
+        Common questions from studio founders.
+      </h2>
+      <p class="wf-faq__subtitle">
+        Everything you need to know before moving your studio out of
+        spreadsheets and WhatsApp groups.
+      </p>
+    </header>
+
+    <div class="wf-faq__list" appRevealOnScroll [revealDelay]="80">
+      @for (item of items; track item.id) {
+        <article
+          class="wf-faq__item"
+          [class.wf-faq__item--open]="openItemId() === item.id"
+        >
+          <h3 class="wf-faq__question-wrap">
+            <button
+              type="button"
+              class="wf-faq__trigger"
+              [attr.aria-expanded]="openItemId() === item.id"
+              [attr.aria-controls]="'faq-panel-' + item.id"
+              (click)="toggleItem(item.id)"
+            >
+              <span class="wf-faq__question">{{ item.question }}</span>
+              <span class="wf-faq__icon" aria-hidden="true"></span>
+            </button>
+          </h3>
+
+          @if (openItemId() === item.id) {
+            <div
+              class="wf-faq__answer-panel"
+              [id]="'faq-panel-' + item.id"
+              role="region"
+            >
+              <p class="wf-faq__answer">{{ item.answer }}</p>
+            </div>
+          }
+        </article>
+      }
+    </div>
+  </div>
+</section>

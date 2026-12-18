@@ -1,0 +1,92 @@
+<div class="wf-blog-page">
+  <app-navbar></app-navbar>
+
+  <main class="wf-blog">
+    <div class="wf-blog__container">
+      <nav class="wf-breadcrumb" aria-label="Breadcrumb">
+        <ol class="wf-breadcrumb__list">
+          <li class="wf-breadcrumb__item">
+            <a class="wf-breadcrumb__link" routerLink="/">Home</a>
+            <span class="wf-breadcrumb__sep" aria-hidden="true">/</span>
+          </li>
+          @if (activeBreadcrumbLabel(); as label) {
+            <li class="wf-breadcrumb__item">
+              <a class="wf-breadcrumb__link" routerLink="/blog">Blog</a>
+              <span class="wf-breadcrumb__sep" aria-hidden="true">/</span>
+            </li>
+            <li class="wf-breadcrumb__item" aria-current="page">
+              <span class="wf-breadcrumb__current">{{ label }}</span>
+            </li>
+          } @else {
+            <li class="wf-breadcrumb__item" aria-current="page">
+              <span class="wf-breadcrumb__current">Blog</span>
+            </li>
+          }
+        </ol>
+      </nav>
+
+      <header class="wf-blog__header">
+        <p class="wf-blog__eyebrow">STUDIO JOURNAL</p>
+        <h1 class="wf-blog__title">
+          Notes on calmer wedding studio operations.
+        </h1>
+        <p class="wf-blog__subtitle">
+          Practical guides on multi-day crew scheduling, milestone billing, and
+          archiving high-volume wedding photography &amp; film projects.
+        </p>
+
+        <div class="wf-blog__filters" role="group" aria-label="Filter articles by topic">
+          @for (category of categories; track category) {
+            <button
+              type="button"
+              class="wf-blog__filter-btn"
+              [class.wf-blog__filter-btn--active]="selectedCategory() === category"
+              (click)="selectCategory(category)"
+            >
+              {{ category }}
+            </button>
+          }
+        </div>
+      </header>
+
+      <div class="wf-blog__list">
+        @for (article of filteredArticles(); track article.id) {
+          <article class="wf-blog__card">
+            <div class="wf-blog__meta">
+              <span class="wf-blog__category">{{ article.category }}</span>
+              <span class="wf-blog__dot" aria-hidden="true">&middot;</span>
+              <span class="wf-blog__date">{{ article.date }}</span>
+              <span class="wf-blog__dot" aria-hidden="true">&middot;</span>
+              <span class="wf-blog__read-time">{{ article.readTime }}</span>
+            </div>
+
+            <h2 class="wf-blog__card-title">{{ article.title }}</h2>
+            <p class="wf-blog__excerpt">{{ article.excerpt }}</p>
+
+            @if (expandedId() === article.id) {
+              <div class="wf-blog__takeaways">
+                <p class="wf-blog__takeaways-label">KEY WORKFLOW TAKEAWAYS</p>
+                <ul class="wf-blog__takeaways-list">
+                  @for (point of article.takeaways; track point) {
+                    <li class="wf-blog__takeaway-item">{{ point }}</li>
+                  }
+                </ul>
+              </div>
+            }
+
+            <button
+              type="button"
+              class="wf-blog__toggle"
+              (click)="toggleArticle(article.id)"
+            >
+              {{ expandedId() === article.id ? 'Show less' : 'Read summary' }}
+              <span aria-hidden="true">&rarr;</span>
+            </button>
+          </article>
+        }
+      </div>
+    </div>
+  </main>
+
+  <app-footer></app-footer>
+</div>

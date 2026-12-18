@@ -1,0 +1,20 @@
+User-agent: *
+Allow: /
+Allow: /llms.txt
+Disallow: /dashboard
+Disallow: /bookings
+Disallow: /clients
+Disallow: /packages
+Disallow: /users
+Disallow: /crew-assignments
+Disallow: /marketplace
+Disallow: /storage
+Disallow: /equipment
+Disallow: /workflow-board
+Disallow: /production
+Disallow: /settings
+Disallow: /gallery
+Disallow: /delivery
+Disallow: /verify-otp
+
+Sitemap: https://wedflowcrm.com/sitemap.xml

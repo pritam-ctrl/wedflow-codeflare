@@ -1,44 +1,104 @@
-import { Component } from '@angular/core';
 import {
-  LucideAngularModule,
-  Calendar,
-  Users,
-  Package,
-  ChartColumn,
-  Zap,
-  Shield,
-  Lock,
-  Server,
-  Database,
-  Sparkles
-} from 'lucide-angular';
-import { FeatureCard } from './feature-card/feature-card';
-
-export interface Feature {
-  icon: any;
-  title: string;
-  description: string;
-}
+  AfterViewInit,
+  Component,
+  ElementRef,
+  Inject,
+  OnDestroy,
+  PLATFORM_ID,
+  QueryList,
+  ViewChildren,
+  signal,
+} from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
+import { RouterModule } from '@angular/router';
+import { RevealOnScrollDirective } from '../../directives/reveal-on-scroll.directive';
+import { STUDIO_WORKFLOW_CARDS, StudioWorkflowCard } from '../../data/workflows.data';
 
 @Component({
   selector: 'app-features',
-  standalone: true,
-  imports: [LucideAngularModule, FeatureCard],
+  imports: [RouterModule, RevealOnScrollDirective],
   templateUrl: './features.html',
-  styleUrl: './features.scss'
+  styleUrl: './features.scss',
 })
-export class Features {
-  readonly SparklesIcon = Sparkles;
+export class Features implements AfterViewInit, OnDestroy {
+  @ViewChildren('stackCard') stackCards?: QueryList<ElementRef<HTMLElement>>;
 
-  readonly features: Feature[] = [
-    { icon: Calendar, title: 'Smart Booking Pipeline', description: 'Track leads from quote to delivery. Multi-installment payments with auto invoice generation.' },
-    { icon: Users, title: 'Package-Aware Crew Scheduling', description: 'Define day-by-day crew needs per package. Auto conflict detection prevents double-bookings.' },
-    { icon: Package, title: 'Equipment Tracking', description: 'Check equipment in/out per shoot. Real-time visibility on who has what, for how long.' },
-    { icon: ChartColumn, title: 'Production Workflow', description: 'Assign editing tasks with deadlines. Editors see their tasks; HR tracks status end-to-end.' },
-    { icon: Zap, title: 'Email Automation', description: 'Auto-send reminders, quotes, invoices, and crew notifications by email. Stay ahead of every event.' },
-    { icon: Shield, title: 'Role-Based Access', description: 'Admin, HR, photographers, editors, drone operators - each role sees only what they need.' },
-    { icon: Lock, title: 'Encrypted Data Security', description: 'Sensitive studio, client, payment and event data stays protected with encrypted transport and secure access controls.' },
-    { icon: Server, title: 'Dedicated Personal Server', description: 'Every studio can run on its own isolated server environment, keeping company data separate from other businesses.' },
-    { icon: Database, title: 'Automatic Backups', description: 'Regular backup support helps protect bookings, client records, invoices and production work from accidental loss.' },
-  ];
+  readonly cards: readonly StudioWorkflowCard[] = STUDIO_WORKFLOW_CARDS;
+  cardScales = signal<number[]>(this.cards.map(() => 1));
+  cardOpacities = signal<number[]>(this.cards.map(() => 1));
+
+  private rafId: number | null = null;
+  private scrollHandler?: () => void;
+
+  constructor(@Inject(PLATFORM_ID) private readonly platformId: object) {}
+
+  ngAfterViewInit(): void {
+    if (!isPlatformBrowser(this.platformId)) {
+      return;
+    }
+
+    const prefersReducedMotion =
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (prefersReducedMotion) {
+      return;
+    }
+
+    const updateStackDepth = () => {
+      this.rafId = null;
+      const elements = this.stackCards?.toArray().map((ref) => ref.nativeElement) ?? [];
+      if (elements.length === 0) {
+        return;
+      }
+
+      const nextScales = [...this.cardScales()];
+      const nextOpacities = [...this.cardOpacities()];
+
+      for (let i = 0; i < elements.length; i++) {
+        if (i === elements.length - 1) {
+          nextScales[i] = 1;
+          nextOpacities[i] = 1;
+          continue;
+        }
+
+        const currentRect = elements[i].getBoundingClientRect();
+        const nextRect = elements[i + 1].getBoundingClientRect();
+        const overlapRange = Math.max(currentRect.height * 0.65, 180);
+        const distance = nextRect.top - currentRect.top;
+        const progress = Math.min(Math.max(1 - distance / overlapRange, 0), 1);
+
+        nextScales[i] = Number((1 - progress * 0.04).toFixed(4));
+        nextOpacities[i] = Number((1 - progress * 0.12).toFixed(4));
+      }
+
+      this.cardScales.set(nextScales);
+      this.cardOpacities.set(nextOpacities);
+    };
+
+    this.scrollHandler = () => {
+      if (this.rafId === null) {
+        this.rafId = window.requestAnimationFrame(updateStackDepth);
+      }
+    };
+
+    window.addEventListener('scroll', this.scrollHandler, { passive: true });
+    window.addEventListener('resize', this.scrollHandler, { passive: true });
+    updateStackDepth();
+  }
+
+  ngOnDestroy(): void {
+    if (!isPlatformBrowser(this.platformId)) {
+      return;
+    }
+
+    if (this.scrollHandler) {
+      window.removeEventListener('scroll', this.scrollHandler);
+      window.removeEventListener('resize', this.scrollHandler);
+    }
+
+    if (this.rafId !== null) {
+      window.cancelAnimationFrame(this.rafId);
+    }
+  }
 }

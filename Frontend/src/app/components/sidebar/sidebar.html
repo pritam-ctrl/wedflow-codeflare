@@ -25,6 +25,7 @@
         </div>
 
         <nav class="sidebar-nav">
+            <div class="nav-section-label">Overview</div>
             <a routerLink="/dashboard" routerLinkActive="active" class="nav-item">
                 <span class="active-indicator"></span>
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
@@ -37,19 +38,8 @@
                 </svg>
                 <span class="nav-label">Dashboard</span>
             </a>
-            <a routerLink="/packages" routerLinkActive="active" class="nav-item">
-                <span class="active-indicator"></span>
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                    class="lucide lucide-package h-4 w-4 shrink-0" aria-hidden="true">
-                    <path
-                        d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z">
-                    </path>
-                    <path d="M12 22V12"></path>
-                    <polyline points="3.29 7 12 12 20.71 7"></polyline>
-                    <path d="m7.5 4.27 9 5.15"></path>
-                </svg> <span class="nav-label">Packages</span>
-            </a>
+
+            <div class="nav-section-label">Clients & Bookings</div>
             <a routerLink="/clients" routerLinkActive="active" class="nav-item">
                 <span class="active-indicator"></span>
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
@@ -74,6 +64,21 @@
                 </svg>
                 <span class="nav-label">Bookings</span>
             </a>
+            <a routerLink="/packages" routerLinkActive="active" class="nav-item">
+                <span class="active-indicator"></span>
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    class="lucide lucide-package h-4 w-4 shrink-0" aria-hidden="true">
+                    <path
+                        d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z">
+                    </path>
+                    <path d="M12 22V12"></path>
+                    <polyline points="3.29 7 12 12 20.71 7"></polyline>
+                    <path d="m7.5 4.27 9 5.15"></path>
+                </svg> <span class="nav-label">Packages</span>
+            </a>
+
+            <div class="nav-section-label">Shoot Operations</div>
             <a routerLink="/crew-assignments" routerLinkActive="active" class="nav-item">
                 <span class="active-indicator"></span>
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
@@ -85,8 +90,17 @@
                 </svg>
                 <span class="nav-label">Crew Assign</span>
             </a>
-
-            <!-- FLAG: icon class DevTools e collapsed chilo, confirm hoyni -->
+            <a routerLink="/equipment" routerLinkActive="active" class="nav-item">
+                <span class="active-indicator"></span>
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    class="lucide lucide-wrench h-4 w-4 shrink-0" aria-hidden="true">
+                    <path
+                        d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z">
+                    </path>
+                </svg>
+                <span class="nav-label">Equipment</span>
+            </a>
             <a routerLink="/marketplace" routerLinkActive="active" class="nav-item">
                 <span class="active-indicator"></span>
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
@@ -100,42 +114,8 @@
                 </svg>
                 <span class="nav-label">Marketplace</span>
             </a>
-            <a routerLink="/storage" routerLinkActive="active" class="nav-item">
-                <span class="active-indicator"></span>
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                    class="lucide lucide-hard-drive h-4 w-4 shrink-0" aria-hidden="true">
-                    <line x1="22" x2="2" y1="12" y2="12"></line>
-                    <path
-                        d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z">
-                    </path>
-                    <line x1="6" x2="6.01" y1="16" y2="16"></line>
-                    <line x1="10" x2="10.01" y1="16" y2="16"></line>
-                </svg>
-                <span class="nav-label">Storage</span>
-            </a>
-            <a routerLink="/equipment" routerLinkActive="active" class="nav-item">
-                <span class="active-indicator"></span>
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                    class="lucide lucide-wrench h-4 w-4 shrink-0" aria-hidden="true">
-                    <path
-                        d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z">
-                    </path>
-                </svg>
-                <span class="nav-label">Equipment</span>
-            </a>
-            <a routerLink="/workflow-board" routerLinkActive="active" class="nav-item">
-                <span class="active-indicator"></span>
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                    class="lucide lucide-workflow h-4 w-4 shrink-0" aria-hidden="true">
-                    <rect width="8" height="8" x="3" y="3" rx="2"></rect>
-                    <path d="M7 11v4a2 2 0 0 0 2 2h4"></path>
-                    <rect width="8" height="8" x="13" y="13" rx="2"></rect>
-                </svg>
-                <span class="nav-label">Workflow Board</span>
-            </a>
+
+            <div class="nav-section-label">Post-Production</div>
             <a routerLink="/production" routerLinkActive="active" class="nav-item">
                 <span class="active-indicator"></span>
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
@@ -150,8 +130,35 @@
                     <path d="M17 7.5h4"></path>
                     <path d="M17 16.5h4"></path>
                 </svg>
-                <span class="nav-label">Production</span>
+                <span class="nav-label">Post-Production</span>
             </a>
+            <a routerLink="/workflow-board" routerLinkActive="active" class="nav-item">
+                <span class="active-indicator"></span>
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    class="lucide lucide-workflow h-4 w-4 shrink-0" aria-hidden="true">
+                    <rect width="8" height="8" x="3" y="3" rx="2"></rect>
+                    <path d="M7 11v4a2 2 0 0 0 2 2h4"></path>
+                    <rect width="8" height="8" x="13" y="13" rx="2"></rect>
+                </svg>
+                <span class="nav-label">Workflow Board</span>
+            </a>
+            <a routerLink="/storage" routerLinkActive="active" class="nav-item">
+                <span class="active-indicator"></span>
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    class="lucide lucide-hard-drive h-4 w-4 shrink-0" aria-hidden="true">
+                    <line x1="22" x2="2" y1="12" y2="12"></line>
+                    <path
+                        d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z">
+                    </path>
+                    <line x1="6" x2="6.01" y1="16" y2="16"></line>
+                    <line x1="10" x2="10.01" y1="16" y2="16"></line>
+                </svg>
+                <span class="nav-label">Media Storage</span>
+            </a>
+
+            <div class="nav-section-label">Studio Admin</div>
             <a routerLink="/users" routerLinkActive="active" class="nav-item">
                 <span class="active-indicator"></span>
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"

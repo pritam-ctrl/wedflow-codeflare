@@ -1,0 +1,40 @@
+# WedFlow CRM
+
+> All-in-one workflow and business management platform for wedding photography and cinematography studios, operated by MAHAKARSHAN TECHNOLOGIES. Replaces scattered WhatsApp chats, Excel sheets, and manual follow-ups with one structured studio ledger from first booking to final photo and video delivery.
+
+## Target Users
+- Studio owners and founders
+- Studio admins and HR managers
+- Wedding crew: Photographers, Cinematographers, Videographers, Drone Operators, Photo Editors, and Video Editors
+
+## Core Platform Capabilities
+- **Booking Management**: Track bookings by Booking ID, client, event date, venue, package, amount, and paid balance across color-coded stages; search/filter by ID, name, phone, venue, date range, event type, and stage; Excel import/export with downloadable templates.
+- **Reusable Packages**: Wedding packages with price, multi-day duration, dynamic day-wise crew requirements, deliverables list, editor/post-production plan, percentage-based payment schedules, availability toggle, and automated client/crew reminders.
+- **Client Management**: Customer database with customer ID, phone, email, address, date-range filters, and Excel import/export.
+- **Crew Assignment Board**: Assignment queue showing pending roles, % filled, overdue/days-left badges, and per-event, per-stage assignments (e.g., Mehendi -> Drone Operator).
+- **User & Role Management**: 8 role-grouped studio permissions (Admin, HR Manager, Photographer, Cinematographer, Videographer, Drone Operator, Photo Editor, Video Editor) with passwordless email OTP login.
+- **Freelance Marketplace**: Browse professionals by service, individual/team, and city; post work requests when in-house crews are booked.
+- **Storage & Delivery**: Track storage usage and allocation, upload Raw/Edited Photo & Video files per booking, archive/restore via Deep Archive, and download.
+- **Automated Reminders & Emails**: Scheduled client event/payment reminders and pre-event "crew details mail".
+
+## Pricing Overview
+- **India (INR)**: Essential (₹1,599/mo billed annually, ₹1,999/mo monthly), Studio Pro (₹3,599/mo billed annually, ₹4,499/mo monthly), Enterprise (₹7,199/mo billed annually, ₹8,999/mo monthly).
+- **Global (USD)**: Essential ($23/mo billed annually, $29/mo monthly), Studio Pro ($51/mo billed annually, $64/mo monthly), Enterprise ($95/mo billed annually, $119/mo monthly).
+
+## Key Pages
+- [Home / Landing Page](/): Overview, interactive workspace preview, regional pricing, testimonials, FAQ, and policies.
+- [Booking Management & Client Database](/workflow/bookings-clients): Ledger stages, search filters, and Excel import/export.
+- [Reusable Packages & Automated Emails](/workflow/packages-automation): Day-wise crew templates, payment schedules, and call-sheet emails.
+- [Crew Assignment Board & Marketplace](/workflow/crew-marketplace): Per-stage crew tracking and freelance talent requests.
+- [Team Roles, Email OTP & Storage Delivery](/workflow/roles-storage): Passwordless OTP access and Raw-to-Deep Archive storage.
+- [Platform Comparison — vs Studio Ninja](/compare/vsStudioNinja): Side-by-side comparison vs Studio Ninja.
+- [Platform Comparison — vs Rundown.pro](/compare/vsRundown): Side-by-side comparison vs Rundown.pro.
+- [Platform Comparison — vs Excel & WhatsApp](/compare/vsExcel): Side-by-side comparison vs manual Excel & WhatsApp workflows.
+- [Studio Journal / Blog](/blog): Guides for wedding photography and cinematography studio operations.
+- [Terms of Service](/terms-of-service)
+- [Privacy Policy](/privacy-policy)
+- [Refund & Cancellation Policy](/refund-cancellation-policy)
+
+## Contact
+- Company: MAHAKARSHAN TECHNOLOGIES
+- Email: hello@wedflowcrm.com

@@ -1,0 +1,78 @@
+<div class="wf-legal-page">
+  <app-navbar></app-navbar>
+
+  <main class="wf-legal">
+    <div class="wf-legal__container">
+      <nav class="wf-breadcrumb" aria-label="Breadcrumb">
+        <ol class="wf-breadcrumb__list">
+          <li class="wf-breadcrumb__item">
+            <a class="wf-breadcrumb__link" routerLink="/">Home</a>
+            <span class="wf-breadcrumb__sep" aria-hidden="true">/</span>
+          </li>
+          <li class="wf-breadcrumb__item" aria-current="page">
+            <span class="wf-breadcrumb__current">{{ doc().title }}</span>
+          </li>
+        </ol>
+      </nav>
+
+      <a class="wf-legal__back" routerLink="/">
+        <span aria-hidden="true">&larr;</span>
+        Back to home
+      </a>
+
+      <header class="wf-legal__header">
+        <p class="wf-legal__eyebrow">{{ doc().eyebrow }}</p>
+        <h1 class="wf-legal__title">{{ doc().title }}</h1>
+        <p class="wf-legal__summary">{{ doc().summary }}</p>
+        <p class="wf-legal__updated">Last updated: {{ doc().lastUpdated }}</p>
+      </header>
+
+      <nav class="wf-legal__related" aria-label="Legal documents">
+        <a
+          class="wf-legal__related-link"
+          routerLink="/terms-of-service"
+          routerLinkActive="wf-legal__related-link--active"
+        >
+          Terms of Service
+        </a>
+        <a
+          class="wf-legal__related-link"
+          routerLink="/privacy-policy"
+          routerLinkActive="wf-legal__related-link--active"
+        >
+          Privacy Policy
+        </a>
+        <a
+          class="wf-legal__related-link"
+          routerLink="/refund-cancellation-policy"
+          routerLinkActive="wf-legal__related-link--active"
+        >
+          Refund &amp; Cancellation
+        </a>
+      </nav>
+
+      <div class="wf-legal__sections">
+        @for (section of doc().sections; track section.id) {
+          <article class="wf-legal__card" [id]="section.id">
+            <span class="wf-legal__section-num">{{ section.number }}</span>
+            <h2 class="wf-legal__section-title">{{ section.heading }}</h2>
+            <p class="wf-legal__section-body">{{ section.body }}</p>
+
+            @if (section.points && section.points.length > 0) {
+              <ul class="wf-legal__list">
+                @for (point of section.points; track point) {
+                  <li class="wf-legal__list-item">
+                    <span class="wf-legal__dot" aria-hidden="true"></span>
+                    <span>{{ point }}</span>
+                  </li>
+                }
+              </ul>
+            }
+          </article>
+        }
+      </div>
+    </div>
+  </main>
+
+  <app-footer></app-footer>
+</div>
